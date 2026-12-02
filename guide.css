@@ -188,5 +188,34 @@
 .ag-native-contact-more{width:30px;height:32px;padding:0;border:0;background:transparent;color:#738291;display:grid;place-items:center}
 .ag-native-contact-more svg{width:18px;height:18px;stroke:currentColor;fill:none}
 
+/* Clone excerpts reuse the coded Windows toolbar and SIP account controls. */
+.ag-clone-scene{min-height:310px}
+.ag-clone-settings{display:flex;flex-direction:column;gap:8px}
+.ag-clone-subsetting{display:flex;flex-direction:column;gap:8px;padding-left:8px}
+.ag-clone-sample.sip-demo{width:100%;height:300px;min-height:300px;background:transparent;border:0;border-radius:0;clip-path:none;overflow:visible;transition:none}
+.ag-clone-sample .sd-topbar{width:100%;height:52px;padding:10px 0;align-items:center}
+.ag-clone-sample .sd-top-right{gap:8px}
+.ag-clone-sample .sd-topbar button{width:36px;height:36px;border-radius:50%}
+.ag-clone-sample .sd-topbar .sd-icon{width:21px;height:21px}
+.ag-clone-sample .sd-dial{padding:5px 12px}
+.ag-clone-sample .sd-number-wrap{margin-top:14px}
+.ag-clone-sample .sd-number{padding:0;text-align:center}
+.ag-clone-accounts{width:180px;max-width:100%;position:relative}
+.ag-clone-sample .sd-drawer-head{height:38px;align-items:center}
+.ag-clone-sample .sd-account-list{max-height:none;padding-top:8px;gap:7px;overflow:visible}
+.ag-clone-sample .sd-account-card{width:100%;margin-top:0}
+.ag-clone-sample .sd-account-card>button:last-child{font-size:18px;color:var(--sd-muted)}
+.ag-clone-sample .sd-add-account{height:36px}
+.ag-clone-sample .sd-account-menu{top:137px;right:0;width:183px;max-width:68%;padding:4px 0;z-index:3}
+.ag-clone-sample .sd-account-menu button{font-size:10px;line-height:1.25;padding:6px 8px}
+.ag-clone-product{display:flex;align-items:center;gap:7px;width:100%;height:40px;margin-top:12px;padding:6px 10px!important;border:1px solid var(--sd-rim)!important;border-radius:12px;background:linear-gradient(145deg,var(--sd-top),var(--sd-mid))!important;box-shadow:var(--sd-shadow);font-size:12px!important}
+.ag-clone-product span:nth-child(2){flex:1;text-align:left}.ag-clone-product small{font-size:10px;color:var(--sd-sea)}
+.ag-clone-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ag-clone-pair .ag-clone-sample.sip-demo{min-width:0;width:100%}
+.ag-clone-pair .ag-clone-sample>small{display:block;margin-bottom:8px;font-size:11px;color:var(--sd-muted)}
+.ag-clone-pair .sd-account-card{height:45px}.ag-clone-pair .sd-account-identity{min-width:0}.ag-clone-pair .sd-account-grip{display:none}
+.ag-clone-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:8px 0;font-size:13px;font-weight:600}
+.ag-clone-title button{width:30px;height:30px;font-size:21px;color:var(--sd-muted)}
+
 .ag-fields>.ag-step-group-start{margin-top:24px;border-top:1px solid var(--line,#d5e2e5);padding-top:20px}
 .ag-topic-group+.ag-topic-group{border-top:1px solid var(--line,#d5e2e5);padding-top:12px;margin-top:12px}

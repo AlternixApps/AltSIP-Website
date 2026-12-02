@@ -262,7 +262,7 @@
     topics.unshift(...window.AltSIPGuideCurrent.topics.filter(topic=>topic.id==='install'));
     topics.push(...window.AltSIPGuideCurrent.topics.filter(topic=>topic.id!=='install'));
   }
-  const navigationOrder=['install','account','advanced','accounts','product-account','cloud-sync','pro-devices','statistics','devices','codecs','echo','noise','record','number','notifications','shortcuts','updates','diagnostics','calls','auto-forward','call-links','transfer','conference','quality','compact','history','details','contacts','presence-pickup','appearance'];
+  const navigationOrder=['install','account','advanced','accounts','product-account','cloud-sync','pro-devices','statistics','devices','codecs','echo','noise','record','number','notifications','shortcuts','window-clone','updates','diagnostics','calls','auto-forward','call-links','transfer','conference','quality','compact','history','details','contacts','presence-pickup','appearance'];
   topics.sort((a,b)=>navigationOrder.indexOf(a.id)-navigationOrder.indexOf(b.id));
   const stepTargets={
     account:['[data-account="name"]','[data-account="username"]','[data-account="server"]','[data-account="domain"]','[data-account="authLogin"]','[data-account="password"]','.sd-account-basic .sd-segment:has([data-key="transport"])'],
