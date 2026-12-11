@@ -118,7 +118,10 @@ function renderWave(canvas,options){
  const restore=()=>{const next=key?.id?document.getElementById(key.id):key?.scene?view.querySelector('[data-hp-scene="'+key.scene+'"]'):key?.article?view.querySelector('.ag-article'):null;window.scrollTo({top:y<2?0:next?scrollY+next.getBoundingClientRect().top-offset:y,behavior:'instant'});};
  restore();requestAnimationFrame(()=>{restore();root.classList.remove('language-layout');});
  }
- function translate(){root.lang=locale;document.title=t('title');$('meta[name=description]').content=t('description');$('meta[property="og:title"]').content=t('title');$('meta[property="og:description"]').content=t('description');$$('[data-copy]').forEach(e=>e.textContent=t(e.dataset.copy));$$('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));$$('[data-language]').forEach(e=>{e.setAttribute('aria-pressed',String(e.dataset.language===locale));if(e.dataset.language===locale)$('#language-current').textContent=e.textContent;});home?.setLocale(locale);placeAudio(page);tour?.setLocale(locale);observeHome();guide?.setLocale(locale);demo?.setLocale?.(locale);renderAudio();}
+ function translate(){root.lang=locale;labelMotion();
+ const [summary,notice]=privacyCopy[locale]||privacyCopy.en;
+ $("#demo-info summary").textContent=summary;$("#demo-info p").textContent=notice;
+ document.title=t('title');$('meta[name=description]').content=t('description');$('meta[property="og:title"]').content=t('title');$('meta[property="og:description"]').content=t('description');$$('[data-copy]').forEach(e=>e.textContent=t(e.dataset.copy));$$('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));$$('[data-language]').forEach(e=>{e.setAttribute('aria-pressed',String(e.dataset.language===locale));if(e.dataset.language===locale)$('#language-current').textContent=e.textContent;});home?.setLocale(locale);placeAudio(page);tour?.setLocale(locale);observeHome();guide?.setLocale(locale);demo?.setLocale?.(locale);renderAudio();}
 // Paint the popup outside the header's backdrop root, from the first open frame.
 const languageMenu=$('.language-menu'),languageOptions=$('.language-options'),languageTrigger=$('#language-trigger');
 let languageOpen=false,languageAnimation;
@@ -142,14 +145,11 @@ function loadPack(kind){
   script.onerror=()=>{script.remove();delete packPromises[kind];reject(Error('Audio load failed'));};document.head.append(script);
  });return packPromises[kind];
 }
-// Network preparation is bounded to nearby players and never starts playback or a context.
-const prefetchAudio=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){
- ensureWaveWorker();
- const kind=entry.target.id==='sound-player'?'noise':entry.target.id==='echo-player'?'echo':'record';
- if(!navigator.connection?.saveData&&!/^(slow-)?2g$/.test(navigator.connection?.effectiveType||''))loadPack(kind).catch(()=>{});
- prefetchAudio.unobserve(entry.target);
-}},{rootMargin:'600px',threshold:0});
-for(const id of ['sound-player','echo-player','record-player'])prefetchAudio.observe($('#'+id));
+// Scrolling draws waveforms. Only an explicit action downloads audio.
+const playerInView=kind=>{
+ const rect=$('#'+(kind==='noise'?'sound':kind)+'-player').getBoundingClientRect();
+ return page==='home'&&!document.hidden&&rect.bottom>0&&rect.top<innerHeight;
+};
 audio=new window.AltSIPAudio({loadPack,onChange:renderAudio,durations:{noise:window.ALTSIP_OWNER_WAVES?.['conversation-original']?.duration,echo:window.ALTSIP_OWNER_WAVES?.['echo-original']?.duration,record:window.ALTSIP_OWNER_WAVES?.['recording-a']?.duration}});
 const modeNames=['original','light','high'];
 const waveNodes={noise:$('#noise-wave'),echo:$('#echo-wave'),recordA:$('#wave-a'),recordB:$('#wave-b')};
@@ -167,14 +167,14 @@ function tick(now){frame=0;if(now-lastFrame>=(innerWidth<=800?40:32)){const dt=M
 function renderAudio(){if(!audio||controlInput)return;
  const listState=JSON.stringify({side:audio.solo,playing:audio.playing&&audio.kind==='record'});
  if(listState!==lastRecordingState){lastRecordingState=listState;document.dispatchEvent(new CustomEvent('sip-demo-recording-state',{detail:JSON.parse(listState)}));}
-for(const kind of ['noise','echo','record']){const playing=audio.playing&&audio.kind===kind,key=audio.busy&&audio.kind===kind?'loading':playing?'pause':audio.positions[kind]>=audio.duration(kind)-.02?'replay':'play',signature=locale+':'+key+':'+audio.busy;if(audioButtonKeys[kind]===signature)continue;audioButtonKeys[kind]=signature;const b=$('#'+kind+'-play');b.disabled=audio.busy;b.setAttribute('aria-label',t(key));b.classList.toggle('is-loading',key==='loading');b.setAttribute('aria-busy',String(key==='loading'));b.innerHTML=key==='loading'?'<span class=audio-spinner aria-hidden=true></span>':icon(playing?'pause':'play');const error=$('#'+kind+'-error');if(key==='loading'){error.textContent=t('loading');error.dataset.loading='true';}else if(error.dataset.loading==='true'){error.textContent='';delete error.dataset.loading;}$('#'+(kind==='noise'?'sound':kind)+'-player').classList.toggle('is-playing',playing);}
+for(const kind of ['noise','echo','record']){const playing=audio.playing&&audio.kind===kind,key=audio.busy&&audio.kind===kind?'loading':playing?'pause':audio.positions[kind]>=audio.duration(kind)-.02?'replay':'play',signature=locale+':'+key+':'+audio.busy;if(audioButtonKeys[kind]===signature)continue;audioButtonKeys[kind]=signature;const b=$('#'+kind+'-play');b.disabled=audio.busy&&audio.kind===kind;b.setAttribute('aria-label',t(key));b.classList.toggle('is-loading',key==='loading');b.setAttribute('aria-busy',String(key==='loading'));b.innerHTML=key==='loading'?'<span class=audio-spinner aria-hidden=true></span>':icon(playing?'pause':'play');const error=$('#'+kind+'-error');if(key==='loading'){error.textContent=t('loading');error.dataset.loading='true';}else if(error.dataset.loading==='true'){error.textContent='';delete error.dataset.loading;}$('#'+(kind==='noise'?'sound':kind)+'-player').classList.toggle('is-playing',playing);}
  if(audioControls.noiseMode!==audio.noiseMode){audioControls.noiseMode=audio.noiseMode;$$('[data-noise-mode]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.noiseMode===audio.noiseMode)));$('.noise-mode').dataset.mode=audio.noiseMode;}
  if(audioControls.echoProcessed!==audio.echoProcessed){audioControls.echoProcessed=audio.echoProcessed;$('.echo-mode').dataset.mode=audio.echoProcessed?'processed':'original';$$('[data-echo-mode]').forEach(e=>e.setAttribute('aria-pressed',String((e.dataset.echoMode==='processed')===audio.echoProcessed)));}
  if(audioControls.solo!==audio.solo){audioControls.solo=audio.solo;$('.track-selection').dataset.solo=audio.solo;$$('button[data-solo]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.solo===audio.solo)));$$('[data-track-solo]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.trackSolo===audio.solo)));}
  for(const[i,k]of ['a','b'].entries()){if(audioControls['mute'+k]!==audio.muted[i]){audioControls['mute'+k]=audio.muted[i];$('[data-track='+k+']').classList.toggle('muted',audio.muted[i]);}const gain=Math.round(audio.gains[i]*100);if(audioControls['gain'+k]!==gain){audioControls['gain'+k]=gain;const input=$('#gain-'+k);input.value=gain;input.style.setProperty('--range',gain+'%');}}
  const volume=Math.round(audio.volume*100);if(audioControls.volume!==volume){audioControls.volume=volume;for(const input of [$('#master-volume'),$('#echo-volume')]){input.value=volume;input.style.setProperty('--range',volume+'%');}}
  if(!needsFrames())queueWaveDraw();if(needsFrames()&&!frame){lastFrame=performance.now();frame=requestAnimationFrame(tick);}else if(!needsFrames()&&frame){cancelAnimationFrame(frame);frame=0;lastFrame=0;}}
-for(const kind of ['noise','echo','record'])$('#'+kind+'-play').addEventListener('click',async()=>{$('#'+kind+'-error').textContent='';try{await audio.play(kind);if(document.hidden)audio.pause();}catch(_){$('#'+kind+'-error').textContent=t('audioError');}});
+for(const kind of ['noise','echo','record'])$('#'+kind+'-play').addEventListener('click',async()=>{$('#'+kind+'-error').textContent='';try{await audio.play(kind,()=>playerInView(kind));}catch(_){$('#'+kind+'-error').textContent=t('audioError');}});
 function setAudioLevel(setter,inputs,value){
  for(const input of inputs){input.value=value;input.style.setProperty('--range',value+'%');}
  // GainNode updates run in the input task; repainting every player and canvas
@@ -195,7 +195,7 @@ document.addEventListener('sip-demo-recording',async e=>{
  try{await audio.play('record');if(document.hidden)audio.pause();}catch(_){$('#record-error').textContent=t('audioError');}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();else{ensureWaveWorker();renderAudio();}});window.addEventListener('pagehide',()=>audio.pause());window.addEventListener('resize',draw,{passive:true});reduced.addEventListener('change',renderAudio);
-const observer=new IntersectionObserver(entries=>{let audioVisibilityChanged=false;for(const e of entries){if(e.isIntersecting)e.target.classList.add('seen');const kind=e.target.id==='sound-player'?'noise':e.target.id==='record-player'?'record':e.target.id==='echo-player'?'echo':null;if(kind){audioVisibilityChanged ||= visible[kind]!==e.isIntersecting;visible[kind]=e.isIntersecting;}if(!e.isIntersecting&&audio.playing&&e.target.id===(audio.kind==='noise'?'sound':audio.kind)+'-player')audio.pause();}if(audioVisibilityChanged)draw();if(needsFrames()&&!frame)frame=requestAnimationFrame(tick);},{rootMargin:'20px',threshold:.02});$$('.reveal').forEach(e=>observer.observe(e));
+const observer=new IntersectionObserver(entries=>{let audioVisibilityChanged=false;for(const e of entries){if(e.isIntersecting)e.target.classList.add('seen');const kind=e.target.id==='sound-player'?'noise':e.target.id==='record-player'?'record':e.target.id==='echo-player'?'echo':null;if(kind){audioVisibilityChanged ||= visible[kind]!==e.isIntersecting;visible[kind]=e.isIntersecting;}if(!e.isIntersecting&&(audio.playing||audio.busy)&&e.target.id===(audio.kind==='noise'?'sound':audio.kind)+'-player')audio.pause();}if(audioVisibilityChanged)draw();if(needsFrames()&&!frame)frame=requestAnimationFrame(tick);},{rootMargin:'0px',threshold:[0,.02]});$$('.reveal').forEach(e=>observer.observe(e));
 function observeHome(){for(const section of homeObserved)observer.unobserve(section);homeObserved=$$('#home-overview .hp-tech,#home-overview .hp-history');for(const section of homeObserved){section.classList.add('reveal');observer.observe(section);}}
 const downloadDialog=$('#download-dialog');
 $('[data-open-download]').addEventListener('click',()=>downloadDialog.showModal());
@@ -235,27 +235,125 @@ new ResizeObserver(entries=>{const box=entries[0]?.contentRect;if(!box||box.widt
 sizeDemo();
 root.dataset.theme='light';
 demo.setTheme('light');
+const privacyCopy={
+ "ru": [
+  "Помощь и конфиденциальность",
+  "Макеты работают в браузере. Не вводите настоящие пароли. Сайт запоминает язык. Примеры звука загружаются по нажатию, микрофон не используется."
+ ],
+ "en": [
+  "Help and privacy",
+  "Demos run in your browser. Do not enter real passwords. The site remembers your language. Audio samples load on demand without using your microphone."
+ ],
+ "uk": [
+  "Допомога та приватність",
+  "Демонстрації працюють у браузері. Не вводьте справжні паролі. Сайт пам’ятає мову. Звук завантажується на запит без мікрофона."
+ ],
+ "de": [
+  "Hilfe und Datenschutz",
+  "Die Demo läuft im Browser. Keine echten Passwörter eingeben. Die Sprache wird gespeichert. Tonbeispiele laden auf Abruf ohne Mikrofon."
+ ],
+ "fr": [
+  "Aide et confidentialité",
+  "La démo fonctionne dans le navigateur. Ne saisissez pas de vrais mots de passe. La langue est mémorisée. Les extraits se chargent à la demande, sans microphone."
+ ],
+ "es": [
+  "Ayuda y privacidad",
+  "La demostración funciona en el navegador. No introduzcas contraseñas reales. Se recuerda el idioma. El audio se carga a petición sin micrófono."
+ ],
+ "it": [
+  "Guida e privacy",
+  "La demo funziona nel browser. Non inserire password reali. Il sito ricorda la lingua. I campioni audio si caricano su richiesta senza microfono."
+ ],
+ "pt": [
+  "Ajuda e privacidade",
+  "A demonstração funciona no navegador. Não introduza senhas reais. O idioma fica guardado. As amostras de áudio são carregadas a pedido sem microfone."
+ ],
+ "pl": [
+  "Pomoc i prywatność",
+  "Demo działa w przeglądarce. Nie wpisuj prawdziwych haseł. Witryna pamięta język. Dźwięk jest pobierany na żądanie bez mikrofonu."
+ ]
+};
+const motionButton=$('#motion-toggle');
+const motionLabels={
+ ru:['Приостановить показ','Продолжить показ'],en:['Pause demo','Resume demo'],uk:['Призупинити показ','Продовжити показ'],
+ fr:['Mettre en pause','Reprendre la démo'],es:['Pausar demo','Reanudar demo'],de:['Demo pausieren','Demo fortsetzen'],
+ it:['Pausa demo','Riprendi demo'],pt:['Pausar demonstração','Retomar demonstração'],pl:['Wstrzymaj pokaz','Wznów pokaz']
+};
+let paused=false;
+function labelMotion(){
+ motionButton.hidden=reduced.matches;
+ motionButton.textContent=(motionLabels[locale]||motionLabels.en)[+paused];
+ motionButton.dataset.paused=String(paused);
+}
+function syncMotion(){
+ const on=page==='home'&&!paused;
+ home?.setActive?.(on);
+ tour?.setActive?.(on&&tourActivated);
+ labelMotion();
+}
+motionButton.addEventListener('click',()=>{paused=!paused;syncMotion()});
+reduced.addEventListener('change',()=>{paused=false;syncMotion()});
+
+// One request per dependency, in order. A failed load can be retried.
+const modules=new Map();
+function loadGuide(){
+ const names=$('meta[name="guide-scripts"]').content.split(' ');
+ return names.reduce((chain,name)=>chain.then(()=>{
+  if(!modules.has(name))modules.set(name,new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src=window.AltSIPRoutes.asset(name);
+   script.onload=resolve;
+   script.onerror=()=>{modules.delete(name);script.remove();reject(Error(name))};
+   document.head.append(script);
+  }));
+  return modules.get(name);
+ }),Promise.resolve());
+}
+// Bind the icon before pushState changes the relative URL of the document.
+$('link[rel="icon"]').href=window.AltSIPRoutes.asset('assets/icon.png');
+const guideTab=$('#tab-guide');
+for(const event of ['pointerenter','focus'])guideTab.addEventListener(event,()=>loadGuide().catch(()=>{}));
+function openGuide(){
+ const container=$('#guide');
+ if(guide){guide.select(location.hash.slice(1)||'install',false);guide.resize();return;}
+ container.setAttribute('aria-busy','true');
+ loadGuide().then(()=>{
+  container.removeAttribute('aria-busy');
+  if(page!=='guide'||guide)return;
+  guide=window.AltSIPGuide.mount(container,{lang:locale});
+  guide.select(location.hash.slice(1)||'install',false);
+ }).catch(()=>{
+  container.removeAttribute('aria-busy');
+  if(page!=='guide')return;
+  const retry=document.createElement('button');
+  retry.textContent='↻ '+t('navGuide');
+  retry.className='ag-retry';
+  retry.onclick=openGuide;
+  container.replaceChildren(retry);
+ });
+}
 const pages=['home','guide'],pageScroll={home:0,guide:0},siteRoutes=window.AltSIPRoutes.create(window.AltSIPRoutes.assetBase);
 function setPage(next,{history=true,restore=true}={}){
  if(!pages.includes(next)||next===page)return;
  pageScroll[page]=scrollY;audio.pause();page=next;
  if(page==='home')ensureWaveWorker();
- root.dataset.view=page;placeAudio(page);home?.setActive?.(page==='home');tour?.setActive?.(page==='home'&&tourActivated);demo.setActive(page==='home');
+ root.dataset.view=page;placeAudio(page);syncMotion();demo.setActive(page==='home');
  for(const id of pages)$('#'+id+'-view').hidden=id!==page;
  for(const b of $$('.page-tabs [data-page]')){b.setAttribute('aria-selected',String(b.dataset.page===page));b.tabIndex=b.dataset.page===page?0:-1;}
  $('.page-tabs').style.setProperty('--page-index',pages.indexOf(page));
- if(page==='guide'&&!guide)guide=window.AltSIPGuide?.mount($('#guide'),{lang:locale});
+
  guide?.setTheme?.('light');
  const target=$('#'+page+'-view');target.classList.remove('page-enter');requestAnimationFrame(()=>target.classList.add('page-enter'));
  window.scrollTo({top:restore?pageScroll[page]:0,behavior:'instant'});
- if(history)window.history.pushState({view:page},'',siteRoutes.path(page,location.search));
+ if(history)window.history.pushState({view:page},'',siteRoutes.path(page,location.search)+(page==='guide'&&guide?.topic()?'#'+guide.topic():''));
+ if(page==='guide')openGuide();
  $$('svg use').forEach(node=>{const id=node.getAttribute('href')?.split('#')[1];if(id?.startsWith('i-'))node.setAttribute('href',location.pathname+'#'+id);});
  sizeDemo();scrollMotion();
 }
 $$('.page-tabs [data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();setPage(link.dataset.route,{restore:false});if(link.dataset.topic)guide?.select?.(link.dataset.topic);if(link.dataset.anchor){const target=document.getElementById(link.dataset.anchor);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));}}});
 $('.page-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=pages.indexOf(page);setPage(e.key==='Home'?'home':e.key==='End'?'guide':pages[(i+(e.key==='ArrowRight'?1:pages.length-1))%pages.length]);$('.page-tabs [data-page='+page+']').focus({preventScroll:true});});
-function routeHash(){const canonical=siteRoutes.canonical(location);if(canonical)window.history.replaceState({view:siteRoutes.read(location)},'',canonical);const name=location.hash.slice(1);setPage(siteRoutes.read(location),{history:false});const target=['sound','echo','record','download'].includes(name)?$('#'+name):null;if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));}
+function routeHash(){const canonical=siteRoutes.canonical(location);if(canonical)window.history.replaceState({view:siteRoutes.read(location)},'',canonical);const name=location.hash.slice(1);const next=siteRoutes.read(location);if(next==='guide'&&page==='guide')openGuide();else setPage(next,{history:false});const target=['sound','echo','record','download'].includes(name)?$('#'+name):null;if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));}
 window.addEventListener('popstate',routeHash);
 window.addEventListener('hashchange',routeHash);
 $('.brand').href=siteRoutes.path('home');
@@ -272,12 +370,12 @@ host.inert=true;host.setAttribute('aria-hidden','true');
 let backTopHidden;
 function scrollMotion(){const hidden=scrollY<300;if(hidden===backTopHidden)return;backTopHidden=hidden;const backTop=$('.back-top');backTop.dataset.hidden=String(hidden);backTop.tabIndex=hidden?-1:0;}
 window.addEventListener('scroll',scrollMotion,{passive:true});scrollMotion();
-home=window.AltSIPHome?.mount($('#home-overview'),{lang:locale,onMount:placeAudio,onViewport:renderAudio});home?.setTheme?.('light');tour=window.AltSIPTour?.mount(host,{demo,turnElement:$('.demo-turn')});tour?.setLocale(locale);root.dataset.view=page;root.classList.add('js');translate();routeHash();home?.setActive?.(page==='home');demo.setActive(page==='home');
+home=window.AltSIPHome?.mount($('#home-overview'),{lang:locale,onMount:placeAudio,onViewport:renderAudio});home?.setTheme?.('light');tour=window.AltSIPTour?.mount(host,{demo,turnElement:$('.demo-turn')});tour?.setLocale(locale);root.dataset.view=page;root.classList.add('js');translate();routeHash();syncMotion();demo.setActive(page==='home');
 // Reveal only the populated, measured code-rendered dialer; no bitmap placeholder.
 requestAnimationFrame(()=>root.classList.add('hero-ready'));
 // Start the scripted tour after the populated dialer reaches the screen.
 let tourPaintObserver,tourQueued=false;
-const activateTour=()=>{if(tourActivated)return;tourActivated=true;tourPaintObserver?.disconnect();tour?.setActive?.(page==='home');};
+const activateTour=()=>{if(tourActivated)return;tourActivated=true;tourPaintObserver?.disconnect();syncMotion();};
 const queueTour=()=>{if(tourQueued)return;tourQueued=true;tourPaintObserver?.disconnect();requestAnimationFrame(()=>requestAnimationFrame(activateTour));};
 if(performance.getEntriesByName('first-contentful-paint').length)queueTour();
 else if(typeof PerformanceObserver==='function'&&PerformanceObserver.supportedEntryTypes?.includes('paint')){

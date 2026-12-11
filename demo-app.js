@@ -239,7 +239,7 @@
     // Mirrors the seven rows in CallNetworkView.NetworkRows, plus the native legend.
     function qualityPopover(){
       const row=(metric,label,value)=>`<span data-quality-metric="${metric}"><em>${esc(translate(label,s.locale))}</em><b>${esc(value)}</b></span>`;
-      return `<div class="sd-quality-popover" role="tooltip"><strong data-quality-metric="quality">${esc(translate('Connection quality',s.locale))}: ${esc(translate('Good',s.locale))}</strong>${row('codec','Codec','Opus · SRTP')}${row('rtp','RTP packets','↓ 1,536 · ↑ 1,524')}${row('bitrate','Audio stream','↓ 42.8 · ↑ 40.5 kb/s')}${row('loss','Packet loss','0.2%')}${row('jitter','Jitter','8.0 ms')}${row('rtt','RTT','42.0 ms')}${row('score','Network score','4.7 / 5')}<small data-quality-metric="legend">${esc(translate('↓ receive · ↑ send',s.locale))}</small></div>`;
+      return `<div class="sd-quality-popover" role="tooltip"><strong data-quality-metric="quality">${esc(translate('Network score',s.locale))}: ${esc(translate('Good',s.locale))}</strong>${row('codec','Codec','Opus · SRTP')}${row('rtp','RTP packets','↓ 1,536 · ↑ 1,524')}${row('bitrate','Audio stream','↓ 42.8 · ↑ 40.5 kb/s')}${row('loss','Packet loss','0.2%')}${row('jitter','Jitter','8.0 ms')}${row('rtt','RTT','42.0 ms')}${row('score','Network score','4.7 / 5')}<small data-quality-metric="legend">${esc(translate('↓ receive · ↑ send',s.locale))}</small></div>`;
     }
     let renderedMainTab;
     function syncDialNumber(updateInput=true){const input=$('.sd-number'),erase=$('.sd-number-wrap>.sd-erase');if(updateInput&&input)input.value=s.number;if(erase){erase.classList.toggle('sd-empty',!s.number);erase.disabled=!s.number;erase.tabIndex=s.number?0:-1;erase.setAttribute('aria-hidden',String(!s.number));}}

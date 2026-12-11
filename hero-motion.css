@@ -72,3 +72,7 @@ html:not(.hero-ready) #demo-stage #sip-demo{visibility:hidden}
  @media(min-width:561px) and (max-width:800px){#demo-stage .demo-position{--demo-scale:.71;--demo-anchor-x:182px;--demo-anchor-y:268px}}
 }
 @media(prefers-reduced-motion:reduce){.demo-stage .demo-angle{transition:none}}
+
+#demo-stage .demo-turn:has([data-presentation=playing]){will-change:transform}
+#demo-stage .demo-turn.is-turning .demo-front{box-shadow:0 14px 36px #243e541c}
+#demo-stage .demo-depth>i:nth-child(even),.hp-compact-depth>i:nth-child(even){display:none}

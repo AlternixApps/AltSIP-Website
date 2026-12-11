@@ -395,3 +395,28 @@
 /* Initial centering is layout, not a morph. Reveal only after the first fit. */
 .hp-compact-position:not([data-ready=true]){visibility:hidden}
 .hp-compact-position:not([data-ready=true]),.hp-compact-position:not([data-ready=true]) *{transition:none!important}
+
+/* Maintain geometry before the first IntersectionObserver delivery. */
+#home-overview:empty{min-height:120vh}
+.hp-compact-position:not([data-ready=true]){transform:translate(-50%,-50%)}
+#motion-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 12px;border:0;border-radius:18px;background:transparent;color:#335f5c;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#motion-toggle[hidden]{display:none}
+#motion-toggle:hover,#motion-toggle:focus-visible{background:#deebec}
+#motion-toggle:before{content:"";height:11px;width:4px;border-inline:3px solid currentColor;box-sizing:content-box}
+#motion-toggle[data-paused=true]:before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+#home-view .hp-heading p,.hero-copy p,.hp-list-scene small{color:#506578}
+.pd-codec-list>[data-codec]{background-color:#edf4f5}
+.hp-account:nth-child(1){--slot:0}
+.hp-account:nth-child(2){--slot:1}
+.hp-account:nth-child(3){--slot:2}
+.hp-account:nth-child(4){--slot:3}
+.hp-compact-depth>i:nth-child(1){--depth:0}
+.hp-compact-depth>i:nth-child(2){--depth:1}
+.hp-compact-depth>i:nth-child(3){--depth:2}
+.hp-compact-depth>i:nth-child(4){--depth:3}
+.hp-compact-depth>i:nth-child(5){--depth:4}
+.hp-compact-depth>i:nth-child(6){--depth:5}
+.hp-compact-depth>i:nth-child(7){--depth:6}
+.hp-compact-depth>i:nth-child(8){--depth:7}
+.hp-compact-depth>i:nth-child(9){--depth:8}
+.hp-compact-depth>i:nth-child(10){--depth:9}

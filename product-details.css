@@ -119,7 +119,8 @@
 .pd-grid .pd-codec-row{height:28px;min-height:28px;padding-block:2px;font-size:13px;will-change:auto}
 .pd-grid .pd-codec-arrow{width:17px;height:17px}
 .pd-grid .pd-codec-arrow svg{width:11px;height:11px}
-.pd-codec-row[data-enabled=false]{opacity:.48;filter:grayscale(1)}
+.pd-codec-row[data-enabled=false]{color:#60717e;background:#ebf0f3}
+.pd-codec-row[data-enabled=false] .pd-codec-name svg{visibility:hidden}
 .pd-grid[data-slide]:not([data-slide="0"]) .pd-card[data-open=true] .pd-card-content{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.pd-nav button{transition:none}}
 

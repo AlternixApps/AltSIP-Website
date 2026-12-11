@@ -239,11 +239,229 @@
   pl:'Następnie dodaj konto SIP od operatora lub administratora centrali, poczekaj na połączenie i wybierz pierwszy numer.',
   pt:'Depois adicione a conta SIP do operador ou administrador da central, aguarde a ligação e marque o primeiro número.'
  };
+ const instructions={
+  "ru": {
+    "search": "Найти тему",
+    "none": "Темы не найдены",
+    "login": "Вход",
+    "active": "Последняя активность",
+    "example": "Пример",
+    "accounts": "В меню активной линии выберите «Отключиться». Профиль останется в списке. Щёлкните по нему или выберите «Подключить». При перезапуске линия подключится сама. Во время звонка отключение заблокировано. Основное окно и клон независимы.",
+    "window-clone": "В Windows удерживайте своё сочетание и нажмите цифру 1–9, чтобы открыть одну из первых девяти линий в порядке списка.",
+    "cloud-sync": "Контакты входят в копию. При восстановлении контакты и история объединяются с местными данными. Закройте клон перед восстановлением.",
+    "pro-devices": "Free поддерживает до трёх SIP-линий. Pro открывает дополнительные линии, клонирование и синхронизацию. После истечения Pro вход сохраняется.",
+    "device": "Метка «Это устройство» указывает на текущее устройство. Вход — начало сеанса, последняя активность обновляется позднее.",
+    "updates": "В Windows нажмите «Скрыть» для фоновой загрузки. Отмена прерывает её. После загрузки откройте установку в появившейся панели или через настройки обновления. Закройте клон перед установкой.",
+    "history": "Активные вызовы видны в обоих окнах. Следите за меткой окна и таймером. Управляйте звонком в его окне. После завершения останется длительность. В Windows правая кнопка копирует номер.",
+    "record": "Для исходящего вызова имя файла включает строку набора, например 123#456. Mix находится в папке записей, раздельные дорожки — в AB.",
+    "statistics": "Выберите столбец, чтобы посмотреть звонки и минуты за час или день. Зелёная часть — соединения, красная — без соединения.",
+    "hourly": "По часам",
+    "daily": "По дням",
+    "Отключиться": "Отключиться",
+    "Подключить": "Подключить",
+    "Отключён вручную": "Отключён вручную",
+    "Исходящие звонки": "Исходящие звонки",
+    "Скрыть": "Скрыть",
+    "Всего звонков": "Всего звонков"
+  },
+  "en": {
+    "search": "Search topics",
+    "none": "No matching topics",
+    "login": "Signed in",
+    "active": "Last active",
+    "example": "Example",
+    "accounts": "Choose Disconnect on the active line. The profile stays in the list. Click it or choose Connect to reconnect. Restarting reconnects it automatically. Disconnect is unavailable during calls and applies only to this window.",
+    "window-clone": "On Windows hold your shortcut and press 1–9 to open one of the first nine lines in list order.",
+    "cloud-sync": "The backup includes contacts. Restoring merges contacts and history with local data. Close the clone before restoring.",
+    "pro-devices": "Free supports up to three SIP lines. Pro adds more lines, cloning and sync. You stay signed in when Pro expires.",
+    "device": "This device marks your current device. Sign-in time marks the start of the session. Last active updates separately.",
+    "updates": "On Windows choose Hide to download in the background. Cancel stops the download. Once ready, install from the returning panel or update settings. Close the clone first.",
+    "history": "Both windows show active calls. Check the window label and timer. Control each call in its own window. The duration remains after hang-up. On Windows right-click to copy the number.",
+    "record": "Outgoing filenames include the dialled string, e.g. 123#456. Find Mix in the recording folder and separate tracks in AB.",
+    "statistics": "Select a bar for hourly or daily calls and minutes. Green means connected, red means unconnected.",
+    "hourly": "Hourly",
+    "daily": "Daily",
+    "Отключиться": "Disconnect",
+    "Подключить": "Connect",
+    "Отключён вручную": "Manually disconnected",
+    "Исходящие звонки": "Outgoing calls",
+    "Скрыть": "Hide",
+    "Всего звонков": "Total calls"
+  },
+  "uk": {
+    "search": "Знайти тему",
+    "none": "Тем не знайдено",
+    "login": "Вхід",
+    "active": "Остання активність",
+    "example": "Приклад",
+    "accounts": "Виберіть «Відключитися» в меню активної лінії. Профіль залишиться. Натисніть на нього або виберіть «Підключити». Після перезапуску лінія підключиться сама. Під час дзвінка дію заблоковано. Вікна незалежні.",
+    "window-clone": "У Windows утримуйте комбінацію клавіш і натисніть 1–9 для однієї з перших дев’яти ліній за порядком списку.",
+    "cloud-sync": "Копія містить контакти. Відновлення об’єднує контакти й історію з локальними даними. Спершу закрийте клон.",
+    "pro-devices": "Free підтримує до трьох SIP-ліній. Pro додає лінії, клонування й синхронізацію. Після завершення Pro сеанс зберігається.",
+    "device": "Позначка вказує на цей пристрій. Вхід — початок сеансу, остання активність оновлюється окремо.",
+    "updates": "У Windows виберіть «Приховати» для фонового завантаження. Скасування зупиняє його. Встановіть із панелі, що з’явиться, або з налаштувань. Спершу закрийте клон.",
+    "history": "Обидва вікна показують активні дзвінки. Перевірте позначку вікна й таймер. Керуйте викликом у його вікні. Після завершення залишиться тривалість. У Windows права кнопка копіює номер.",
+    "record": "Назва вихідного запису містить рядок набору, наприклад 123#456. Mix у папці записів, окремі доріжки в AB.",
+    "statistics": "Оберіть стовпець для дзвінків і хвилин за годину або день. Зелений — з’єднані, червоний — без з’єднання.",
+    "hourly": "За годинами",
+    "daily": "За днями",
+    "Отключиться": "Відключитися",
+    "Подключить": "Підключити",
+    "Отключён вручную": "Відключено вручну",
+    "Исходящие звонки": "Вихідні дзвінки",
+    "Скрыть": "Приховати",
+    "Всего звонков": "Усього дзвінків"
+  },
+  "de": {
+    "search": "Thema suchen",
+    "none": "Keine Treffer",
+    "login": "Anmeldung",
+    "active": "Zuletzt aktiv",
+    "example": "Beispiel",
+    "accounts": "Trennen im Menü der aktiven Leitung wählen. Das Profil bleibt erhalten. Anklicken oder Verbinden wählen. Beim Neustart erfolgt die Anmeldung automatisch. Während eines Anrufs ist Trennen gesperrt. Jedes Fenster ist unabhängig.",
+    "window-clone": "Unter Windows das Tastenkürzel halten und 1–9 drücken, um eine der ersten neun Leitungen in Listenreihenfolge zu öffnen.",
+    "cloud-sync": "Die Sicherung enthält Kontakte. Beim Wiederherstellen werden Kontakte und Verlauf mit lokalen Daten zusammengeführt. Zuerst den Klon schließen.",
+    "pro-devices": "Free umfasst bis zu drei SIP-Leitungen. Pro ergänzt weitere Leitungen, Klonen und Synchronisierung. Nach Ablauf bleibt die Sitzung aktiv.",
+    "device": "Die Markierung zeigt das aktuelle Gerät. Anmeldung bezeichnet den Sitzungsbeginn. Die letzte Aktivität wird separat aktualisiert.",
+    "updates": "Unter Windows mit Ausblenden im Hintergrund laden. Abbrechen stoppt den Download. Danach im erneut geöffneten Bereich oder über die Einstellungen installieren. Zuerst den Klon schließen.",
+    "history": "Beide Fenster zeigen laufende Anrufe. Fenstername und Timer beachten. Den Anruf im zugehörigen Fenster steuern. Die Dauer bleibt erhalten. Unter Windows kopiert ein Rechtsklick die Nummer.",
+    "record": "Der Dateiname enthält die gewählte Zeichenfolge, etwa 123#456. Mix liegt im Aufnahmeordner, einzelne Spuren in AB.",
+    "statistics": "Balken für Anrufe und Minuten je Stunde oder Tag auswählen. Grün steht für verbunden, Rot für ohne Verbindung.",
+    "hourly": "Stündlich",
+    "daily": "Täglich",
+    "Отключиться": "Trennen",
+    "Подключить": "Verbinden",
+    "Отключён вручную": "Manuell getrennt",
+    "Исходящие звонки": "Ausgehende Anrufe",
+    "Скрыть": "Ausblenden",
+    "Всего звонков": "Anrufe insgesamt"
+  },
+  "fr": {
+    "search": "Rechercher une rubrique",
+    "none": "Aucun résultat",
+    "login": "Connexion",
+    "active": "Dernière activité",
+    "example": "Exemple",
+    "accounts": "Choisissez Déconnecter sur la ligne active. Le profil reste disponible. Cliquez dessus ou choisissez Connecter. La ligne se reconnecte au redémarrage. Action bloquée pendant un appel et propre à chaque fenêtre.",
+    "window-clone": "Sous Windows, maintenez le raccourci et tapez 1 à 9 pour ouvrir une des neuf premières lignes dans l’ordre de la liste.",
+    "cloud-sync": "La copie inclut les contacts. La restauration fusionne contacts et historique avec les données locales. Fermez d’abord le clone.",
+    "pro-devices": "Free accepte trois lignes SIP. Pro ajoute des lignes, le clonage et la synchronisation. La session reste ouverte à l’expiration de Pro.",
+    "device": "Le repère indique cet appareil. La connexion marque le début de session. La dernière activité évolue séparément.",
+    "updates": "Sous Windows, Masquer poursuit le téléchargement en arrière-plan. Annuler l’arrête. Installez depuis le panneau qui réapparaît ou les réglages. Fermez d’abord le clone.",
+    "history": "Les deux fenêtres affichent les appels actifs. Repérez la fenêtre et le compteur. Gérez chaque appel dans sa fenêtre. La durée reste affichée à la fin. Sous Windows, le clic droit copie le numéro.",
+    "record": "Le nom inclut la chaîne composée, par exemple 123#456. Mix se trouve dans le dossier des enregistrements, les pistes séparées dans AB.",
+    "statistics": "Sélectionnez une barre pour voir les appels et minutes par heure ou jour. Vert indique une connexion, rouge son absence.",
+    "hourly": "Par heure",
+    "daily": "Par jour",
+    "Отключиться": "Déconnecter",
+    "Подключить": "Connecter",
+    "Отключён вручную": "Déconnecté manuellement",
+    "Исходящие звонки": "Appels sortants",
+    "Скрыть": "Masquer",
+    "Всего звонков": "Total des appels"
+  },
+  "es": {
+    "search": "Buscar tema",
+    "none": "Sin resultados",
+    "login": "Inicio de sesión",
+    "active": "Última actividad",
+    "example": "Ejemplo",
+    "accounts": "Elige Desconectar en la línea activa. Se conserva el perfil. Haz clic en él o elige Conectar. La conexión vuelve al reiniciar. No se puede desconectar durante una llamada. Las ventanas son independientes.",
+    "window-clone": "En Windows mantén el atajo y pulsa 1–9 para abrir una de las nueve primeras líneas en orden de lista.",
+    "cloud-sync": "La copia incluye contactos. La restauración combina contactos e historial con los datos locales. Cierra antes el clon.",
+    "pro-devices": "Free admite tres líneas SIP. Pro añade líneas, clonación y sincronización. La sesión sigue abierta al caducar Pro.",
+    "device": "La marca señala este dispositivo. El inicio de sesión y la última actividad se actualizan por separado.",
+    "updates": "En Windows pulsa Ocultar para descargar en segundo plano. Cancelar detiene la descarga. Instala desde el panel que reaparece o los ajustes. Cierra antes el clon.",
+    "history": "Las dos ventanas muestran llamadas activas. Comprueba la ventana y el contador. Controla cada llamada desde su ventana. Al finalizar queda la duración. En Windows el clic derecho copia el número.",
+    "record": "El nombre incluye la cadena marcada, por ejemplo 123#456. Mix está en la carpeta de grabaciones y las pistas separadas en AB.",
+    "statistics": "Elige una barra para ver llamadas y minutos por hora o día. Verde indica conexión y rojo sin conexión.",
+    "hourly": "Por hora",
+    "daily": "Por día",
+    "Отключиться": "Desconectar",
+    "Подключить": "Conectar",
+    "Отключён вручную": "Desconectado manualmente",
+    "Исходящие звонки": "Llamadas salientes",
+    "Скрыть": "Ocultar",
+    "Всего звонков": "Total de llamadas"
+  },
+  "it": {
+    "search": "Cerca argomento",
+    "none": "Nessun risultato",
+    "login": "Accesso",
+    "active": "Ultima attività",
+    "example": "Esempio",
+    "accounts": "Scegli Disconnetti sulla linea attiva. Il profilo resta salvato. Fai clic o scegli Connetti. Al riavvio la connessione è automatica. Durante le chiamate il comando è bloccato. Le finestre sono indipendenti.",
+    "window-clone": "In Windows tieni premuta la scorciatoia e premi 1–9 per aprire una delle prime nove linee in ordine di elenco.",
+    "cloud-sync": "La copia include i contatti. Il ripristino unisce contatti e cronologia ai dati locali. Chiudi prima il clone.",
+    "pro-devices": "Free consente tre linee SIP. Pro aggiunge linee, clonazione e sincronizzazione. La sessione resta aperta alla scadenza.",
+    "device": "Il contrassegno indica questo dispositivo. L’accesso segna l’inizio della sessione. L’ultima attività si aggiorna separatamente.",
+    "updates": "In Windows scegli Nascondi per scaricare in background. Annulla interrompe il download. Installa dal pannello che riappare o dalle impostazioni. Chiudi prima il clone.",
+    "history": "Entrambe le finestre mostrano le chiamate attive. Controlla finestra e timer. Gestisci la chiamata nella sua finestra. La durata rimane alla fine. In Windows il clic destro copia il numero.",
+    "record": "Il nome include la sequenza composta, ad esempio 123#456. Mix si trova nella cartella delle registrazioni, le tracce separate in AB.",
+    "statistics": "Scegli una barra per chiamate e minuti per ora o giorno. Verde indica la connessione e rosso la mancata connessione.",
+    "hourly": "Per ora",
+    "daily": "Per giorno",
+    "Отключиться": "Disconnetti",
+    "Подключить": "Connetti",
+    "Отключён вручную": "Disconnesso manualmente",
+    "Исходящие звонки": "Chiamate in uscita",
+    "Скрыть": "Nascondi",
+    "Всего звонков": "Chiamate totali"
+  },
+  "pt": {
+    "search": "Pesquisar tópico",
+    "none": "Sem resultados",
+    "login": "Início de sessão",
+    "active": "Última atividade",
+    "example": "Exemplo",
+    "accounts": "Selecione Desligar na linha ativa. O perfil fica guardado. Clique nele ou escolha Ligar. A ligação volta ao reiniciar. A ação fica bloqueada durante chamadas e vale apenas para esta janela.",
+    "window-clone": "No Windows mantenha o atalho e prima 1–9 para abrir uma das primeiras nove linhas por ordem da lista.",
+    "cloud-sync": "A cópia inclui contactos. O restauro combina contactos e histórico com dados locais. Feche primeiro o clone.",
+    "pro-devices": "Free permite três linhas SIP. Pro acrescenta linhas, clonagem e sincronização. A sessão mantém-se quando Pro expira.",
+    "device": "A marca assinala este dispositivo. O início de sessão e a última atividade são atualizados separadamente.",
+    "updates": "No Windows selecione Ocultar para transferir em segundo plano. Cancelar interrompe a transferência. Instale no painel que reaparece ou nas definições. Feche primeiro o clone.",
+    "history": "Ambas as janelas mostram as chamadas ativas. Verifique a janela e o temporizador. Controle cada chamada na sua janela. A duração permanece no fim. No Windows o botão direito copia o número.",
+    "record": "O nome inclui a sequência marcada, por exemplo 123#456. Mix fica na pasta de gravações e as faixas separadas em AB.",
+    "statistics": "Escolha uma barra para ver chamadas e minutos por hora ou dia. Verde indica ligação e vermelho sem ligação.",
+    "hourly": "Por hora",
+    "daily": "Por dia",
+    "Отключиться": "Desligar",
+    "Подключить": "Ligar",
+    "Отключён вручную": "Desligado manualmente",
+    "Исходящие звонки": "Chamadas efetuadas",
+    "Скрыть": "Ocultar",
+    "Всего звонков": "Total de chamadas"
+  },
+  "pl": {
+    "search": "Szukaj tematu",
+    "none": "Brak wyników",
+    "login": "Logowanie",
+    "active": "Ostatnia aktywność",
+    "example": "Przykład",
+    "accounts": "Wybierz Rozłącz dla aktywnej linii. Profil pozostaje na liście. Kliknij go lub wybierz Połącz. Po ponownym uruchomieniu linia łączy się automatycznie. Podczas rozmowy opcja jest zablokowana. Okna działają niezależnie.",
+    "window-clone": "W Windows przytrzymaj skrót i naciśnij 1–9, aby otworzyć jedną z pierwszych dziewięciu linii w kolejności listy.",
+    "cloud-sync": "Kopia zawiera kontakty. Przywracanie scala kontakty i historię z danymi lokalnymi. Najpierw zamknij klon.",
+    "pro-devices": "Free obsługuje trzy linie SIP. Pro dodaje linie, klonowanie i synchronizację. Po wygaśnięciu Pro sesja pozostaje aktywna.",
+    "device": "Oznaczenie wskazuje bieżące urządzenie. Logowanie rozpoczyna sesję. Ostatnia aktywność aktualizuje się osobno.",
+    "updates": "W Windows wybierz Ukryj, aby pobierać w tle. Anuluj zatrzymuje pobieranie. Instaluj z ponownie otwartego panelu lub ustawień. Najpierw zamknij klon.",
+    "history": "Oba okna pokazują aktywne rozmowy. Sprawdź oznaczenie okna i czas. Steruj rozmową w jej oknie. Po zakończeniu zostaje czas trwania. W Windows prawy przycisk kopiuje numer.",
+    "record": "Nazwa zawiera wybrany ciąg, np. 123#456. Mix w folderze nagrań, osobne ścieżki w AB.",
+    "statistics": "Wybierz słupek, aby wyświetlić rozmowy i minuty w godzinie lub dniu. Zielony oznacza połączenie, czerwony jego brak.",
+    "hourly": "Godzinowo",
+    "daily": "Dziennie",
+    "Отключиться": "Rozłącz",
+    "Подключить": "Połącz",
+    "Отключён вручную": "Rozłączono ręcznie",
+    "Исходящие звонки": "Połączenia wychodzące",
+    "Скрыть": "Ukryj",
+    "Всего звонков": "Wszystkie połączenia"
+  }
+};
  const steps=(locale,id)=>{
   if(id==='window-clone')return (cloneCopy[locale]||cloneCopy.en).steps;
   const labels=sceneSteps[id],chapter=(copy[locale]||copy.en)[topics.findIndex(topic=>topic[0]===id)].split('|').slice(1).join(' ');
   const sentences=(chapter.match(/[^.!?]+[.!?]?/g)||[chapter]).map(part=>part.trim()).filter(Boolean);
-  return labels.map((key,index)=>[nativeLabel(locale,key),id==='pro-devices'?(proHelp[locale]||proHelp.en)[index]:id==='install'?(installHelp[locale]||installHelp.en)[index]:(helpCopy[locale]?.[id]?.[index]||sentences[Math.min(sentences.length-1,Math.floor(index*sentences.length/labels.length))])]);
+  return labels.map((key,index)=>[nativeLabel(locale,key).replace('{0}','2'),id==='pro-devices'?(proHelp[locale]||proHelp.en)[index]:id==='install'?(installHelp[locale]||installHelp.en)[index]:(helpCopy[locale]?.[id]?.[index]||sentences[Math.min(sentences.length-1,Math.floor(index*sentences.length/labels.length))])]);
  };
  const sceneView=()=>null;
  const demoTarget=()=>null;
@@ -285,7 +503,7 @@
   let html='';
   if(step<=2)html=`<div class="ag-native-path">${esc(nativeLabel(locale,'Настройки'))} › ${u[0]}</div><div class="ag-clone-settings">${toggle(u[0],step>0,step===0?0:-1)}${step>0?`<div class="ag-clone-subsetting">${toggle(u[1],step>1,step===1?1:-1)}<div class="ag-native-shortcut"><span>${u[2]}</span><button type="button" data-scene-shortcut="0"${step===2?' data-guide-target="2"':''}>${u[4]}</button><button type="button" data-scene-clear="0" aria-label="${u[4]}">×</button></div></div>`:''}</div>`;
   else if(step===3)html=`<div class="ag-clone-pair ag-clone-first"><div class="sip-demo ag-clone-sample"><small>${u[5]}</small>${topbar(false,3)}${account('Studio','12025550142',true)}</div><div class="sip-demo ag-clone-sample" data-independent-clone><small>${u[6]}</small>${accounts(false,-1,true)}</div></div>`;
-  else if(step===4)html=`<div class="sip-demo ag-clone-sample">${accounts()}<div class="sd-account-menu"><button type="button">${gearIcon}<span>${m[2]}</span></button><button type="button"><svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>${m[3]}</span></button><button type="button" data-guide-target="4">${u[3]}</button><div class="ag-clone-menu-separator" role="separator"></div><button type="button">${m[4]}</button><button type="button" disabled>${m[5]}</button></div></div>`;
+  else if(step===4)html=`<div class="sip-demo ag-clone-sample">${accounts()}<div class="sd-account-menu"><button type="button">${gearIcon}<span>${m[2]}</span></button><button type="button"><svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>${m[3]}</span></button><button type="button">${esc(instructions[locale]["Подключить"])}</button><button type="button" data-guide-target="4">${u[3]}</button><div class="ag-clone-menu-separator" role="separator"></div><button type="button">${m[4]}</button><button type="button" disabled>${m[5]}</button></div></div>`;
   else if(step===5)html=`<div class="sip-demo ag-clone-sample ag-clone-scope">${accounts(true,5)}</div>`;
   else if(step===6)html=`<div class="ag-clone-pair"><div class="sip-demo ag-clone-sample"><small>${u[5]}</small>${account('Studio','12025550142',true)}${product(6)}</div><div class="sip-demo ag-clone-sample"><small>${u[6]}</small>${account('Office','12025550143',true)}${product()}</div></div>`;
   else html=`<div class="sip-demo ag-clone-sample ag-clone-scope"><div class="ag-clone-title">AltSIP · ${u[6]}<button type="button" data-guide-target="7" aria-label="${u[9]}">×</button></div>${accounts(false,-1,false,true)}</div>`;
@@ -293,7 +511,8 @@
  }
  function renderNativeScene(locale,id,step){
   if(id==='window-clone')return renderCloneScene(locale,step);
-  const t=key=>esc(nativeLabel(locale,key));
+  const tips=instructions[locale]||instructions.en;
+  const t=key=>esc(tips[key]||nativeLabel(locale,key));
   const field=(key,value='',target=-1,type='text')=>`<label class="ag-native-field"><span>${t(key)}</span>${type==='password'?`<span class="ag-native-input-wrap"><input type="password" value="${esc(value)}" aria-label="${t(key)}"${target>=0?` data-guide-target="${target}"`:''}><button type="button" data-scene-eye aria-label="${t('Показать пароль')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-4 5.8-6 10-6s7.5 2 10 6c-2.5 4-5.8 6-10 6S4.5 16 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span>`:`<input type="${type}" value="${esc(value)}" aria-label="${t(key)}"${target>=0?` data-guide-target="${target}"`:''}>`}</label>`;
   const button=(key,target=-1,next=-1)=>`<button type="button" class="ag-native-button"${target>=0?` data-guide-target="${target}"`:''}${next>=0?` data-scene-step="${next}"`:''}>${t(key)}</button>`;
   const action=(key,target=-1,next=-1)=>`<button type="button" class="ag-native-action"${target>=0?` data-guide-target="${target}"`:''}${next>=0?` data-scene-step="${next}"`:''}>${t(key)}</button>`;
@@ -308,7 +527,7 @@
   switch(id){
    case 'install':{
     const releases=window.ALTSIP_RELEASES||{};
-    const valid=key=>{const item=releases[key];return item&&item.enabled!==false&&/^https:\/\/github\.com\/AlternixApps\/AltSIP-Releases\/releases\/download\/[^?#\s]+$/.test(item.url)?item.url:null;};
+    const valid=key=>{const item=releases[key];if(!window.ALTSIP_RELEASES)return "/download/"+key+".html";return item&&item.enabled!==false&&/^https:\/\/github\.com\/AlternixApps\/AltSIP-Releases\/releases\/download\/[^?#\s]+$/.test(item.url)?item.url:null;};
     const win=valid('windows'),arm=valid('macArm'),intel=valid('macIntel');
     const macLinks=[arm?`<a data-release="macArm" href="${esc(arm)}">Apple Silicon</a>`:'',intel?`<a data-release="macIntel" href="${esc(intel)}">Intel</a>`:''].join('');
     html=`<div class="ag-native-download"><div class="ag-native-download-choices">${win?`<a class="ag-native-button" data-guide-target="0" data-release="windows" href="${esc(win)}">Windows</a>`:'<button type="button" class="ag-native-button" data-guide-target="0" disabled>Windows</button>'}${macLinks?`<details class="ag-native-mac-choice"><summary class="ag-native-button" data-guide-target="1">macOS</summary><div>${macLinks}</div></details>`:'<button type="button" class="ag-native-button" data-guide-target="1" disabled>macOS</button>'}<a class="ag-native-button" data-guide-target="2" href="https://play.google.com/store/apps/details?id=com.alternix.altsip">Android</a></div></div>`;break;
@@ -327,13 +546,17 @@
    case 'pro-devices':
     if(step<=2)html=`<div class="ag-native-back">‹ &nbsp; ${t('Подписка Pro')}</div>${segment(['Месяц','3 месяца','6 месяцев','Год'],0,1,'data-scene-plan')}${surface(`<div class="ag-native-price"><strong data-plan-price>3 USDT</strong><span><span data-plan-days>30 ${t('дней')}</span><br>${t('До 3 устройств')}</span></div>`)}${surface(`<ul><li>${t('Шумоподавление')}</li><li>${t('Автоматическая запись звонков')}</li><li>${t('Раздельные дорожки записи')}</li><li>${t('Дополнительные кодеки')}</li><li>${t('Больше SIP-аккаунтов')}</li><li>${t('Правила набора, префиксы и суффиксы')}</li><li>${t('Синхронизация аккаунтов')}</li><li>${t('Перевод звонков и конференции')}</li></ul>`,0)}${action('Перейти к оплате',2,3)}`;
     else if(step<=6)html=`<div class="ag-native-back">‹</div>${surface(`<small data-invoice-term>Pro · 30 ${t('дней')}</small><strong class="ag-native-amount">3.000005 USDT</strong><small>${t('Сеть TRON · TRC20')}</small>${button('Скопировать сумму')}`,3)}<p>${t('Оплатите точную сумму из счёта. Если биржа или кошелёк удерживает комиссию, добавьте её к переводу.')}</p>${segment(['Адрес для биржи','Trust Wallet'],0,4,'data-scene-wallet')}<div class="ag-native-demo-qr">${qrSvg(0)}${qrSvg(1)}</div><p class="ag-native-address">example.test</p>${button('Скопировать адрес',5)}<small>${t('Счёт действует до {0}').replace('{0}','20:36')}</small>${surface(`<strong>${t('Ожидаем перевод')}</strong><small>${t('Проверка может занять несколько минут.')}</small>`,6)}`;
-    else html=`${segment(['Учётная запись','Статистика'])}${surface('<strong>name@example.test</strong><span>PRO</span>')}${surface(`${t('Устройства: {0} из 3').replace('{0}','2')}<div class="ag-native-device">${t('Устройство {0} · {1}').replace('{0}','1').replace('{1}','Windows')}<small>${t('Это устройство')}</small></div><div class="ag-native-device">${t('Устройство {0} · {1}').replace('{0}','2').replace('{1}','macOS')}<button type="button" data-scene-step="8" aria-label="${t('Выйти на этом устройстве')}">×</button></div>`,7)}${step===8?surface(`${t('Подтвердите отключение паролем')}${field('Пароль','',8,'password')}${button('Отключить')}`):''}`;
+    else html=`${segment(['Учётная запись','Статистика'])}${surface('<strong>name@example.test</strong><span>PRO</span>')}${surface(`${t('Устройства: {0} из 3').replace('{0}','2')}<div class="ag-native-device">${t('Устройство {0} · {1}').replace('{0}','1').replace('{1}','Windows')}<small>${t('Это устройство')}</small></div><div class="ag-dates"><span>${t('login')} · 02.12 09:15</span><span>${t('active')} · 12.12 10:20</span></div><div class="ag-native-device">${t('Устройство {0} · {1}').replace('{0}','2').replace('{1}','macOS')}<button type="button" data-scene-step="8" aria-label="${t('Выйти на этом устройстве')}">×</button></div>`,7)}${step===8?surface(`${t('Подтвердите отключение паролем')}${field('Пароль','',8,'password')}${button('Отключить')}`):''}`;
     break;
-   case 'statistics':html=`${segment(['Учётная запись','Статистика'],1)}${segment(['День','Неделя','Месяц'],0,0,'data-scene-range')}${surface(`<div class="ag-native-stat-columns"><div><small>${t('Соединены')}</small><strong data-stat-ok>18</strong><span data-stat-ok-rate>75%</span></div><div><small>${t('Без соединения')}</small><strong class="ag-native-stat-failed" data-stat-fail>6</strong><span data-stat-fail-rate>25%</span></div></div>`,1,'ag-native-stat-totals')}<div class="ag-native-talk-time" data-guide-target="2"><small>${t('Время разговоров')}</small><strong data-stat-time>42 ${t('мин')}</strong></div><div class="ag-native-stat-title">${t('Входящие звонки')}</div>${surface(`<div class="ag-native-incoming"><div><small>${t('Принятые')}</small><strong data-stat-in>10</strong></div><div><small>${t('Без ответа')}</small><strong data-stat-miss>2</strong></div></div>`,3,'ag-native-stat-incoming')}`;break;
+   case 'statistics':html=`${segment(['Учётная запись','Статистика'],1)}${segment(['День','Неделя','Месяц'],0,0,'data-scene-range')}<div class="ag-summary"><span>${t('Всего звонков')} <b data-stat-total>36</b></span>
+ <div class="ag-native-talk-time" data-guide-target="2"><small>${t('Время разговоров')}</small><strong data-stat-time>42 ${t('мин')}</strong></div></div>
+ <div class="ag-chart"></div>
+ <div class="ag-native-stat-title">${t('Исходящие звонки')} <b data-stat-out>24</b></div>
+ ${surface(`<div class="ag-native-stat-columns"><div><small>${t('Соединены')}</small><strong data-stat-ok>18</strong><span data-stat-ok-rate>75%</span></div><div><small>${t('Без соединения')}</small><strong class="ag-native-stat-failed" data-stat-fail>6</strong><span data-stat-fail-rate>25%</span></div></div>`,1,'ag-native-stat-totals')}<div class="ag-native-stat-title">${t('Входящие звонки')} <b data-stat-incoming>12</b></div>${surface(`<div class="ag-native-incoming"><div><small>${t('Принятые')}</small><strong data-stat-in>10</strong></div><div><small>${t('Без ответа')}</small><strong data-stat-miss>2</strong></div></div>`,3,'ag-native-stat-incoming')}`;break;
    case 'auto-forward':html=`<div class="ag-native-path">${t('Настройки')} › ${t('Звонки')}</div><div class="ag-native-forward-settings">${option('Автоматическая переадресация',true,0)}<div class="ag-native-forward-route">${field('Номер для переадресации','12025550143',1)}<span class="ag-native-caption">${t('Когда переадресовывать')}<span class="ag-native-help" aria-hidden="true">?</span></span>${condition('Все входящие',0,step<3)}${condition('Если занят',1,step===3)}${condition('Если не ответил',2,step>=4)}<div data-forward-wait ${step<4?'hidden':''}>${field('Ожидание ответа (в секундах)','20',5)}</div>${button('Применить',6)}</div></div>`;break;
    case 'presence-pickup':html=step===2||step===3?`<div class="ag-native-path">SIP › ${t('Дополнительные настройки')}</div>${option('Перехват звонков',true,2)}${field('Код перехвата','**',3)}<small>${t('Перехват звонков')}</small>`:`<div class="ag-native-path">${t('Контакты')}</div><div class="ag-native-contact" data-guide-target="0"><span><strong>Alex Morgan</strong><i></i><small>12025550142 · SIP</small></span><button class="ag-native-contact-more" type="button" aria-label="${t('Изменить контакт')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></div><div class="ag-native-contact" data-guide-target="1"><span><strong>Sam Taylor</strong><i class="${step===4?'ringing':'busy'}"></i><small>12025550143 · SIP</small></span>${step===4?`<button class="ag-native-pickup" type="button" data-guide-target="4" aria-label="${t('Перехватить звонок')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2C2 1 1 5 2.5 9 5 16 10 21 17 22 20 23 23 19 21 17L17 14.5Q16 14 14.5 16 9 14 7.5 9L10 7Q10 6 9 4.5Z"/></svg></button>`:''}<button class="ag-native-contact-more" type="button" aria-label="${t('Изменить контакт')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></div>`;break;
    case 'shortcuts':html=`<div class="ag-native-path">${t('Настройки')} › ${t('Горячие клавиши')}</div><div class="ag-native-shortcut-settings">${option('Включить горячие клавиши',true,0)}<div class="ag-native-shortcut-list">${[['Ответить','F2'],['Завершить звонок','F4'],['Микрофон','Ctrl+Shift+M'],['Динамик','Ctrl+Shift+S'],['Не беспокоить','Ctrl+Shift+D'],['Автоответ','Ctrl+Shift+A'],['Запись','Ctrl+Shift+R'],['Последний номер','Ctrl+Shift+L'],['Аккаунт выше','Ctrl+Shift+Up'],['Аккаунт ниже','Ctrl+Shift+Down'],['Перейти к набору','Ctrl+L']].map(([name,key],i)=>`<div class="ag-native-shortcut"><span>${t(name)}</span><button type="button" data-scene-shortcut="${i}"${i===0?' data-guide-target="1"':''}>${key}</button><button type="button" data-scene-clear="${i}" aria-label="${t('Убрать сочетание: {0}').replace('{0}',t(name))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button></div>`).join('')}${button('Вернуть сочетания по умолчанию')}${option('Сочетания во всей Windows',false,2)}</div>${option('Кнопки гарнитуры',true)}</div>`;break;
-   case 'updates':html=step===3?`<div class="ag-native-update-panel" aria-label="${t('Обновление готово')}"><div class="ag-native-update-head"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24 L21 31 L34 17"/></svg><strong>${t('Обновление готово')}</strong></div><div class="ag-native-update-table"><div><span>${t('Текущая версия')}</span><span>0.1.417</span></div><div><span>${t('Новая версия')}</span><span>${esc(window.ALTSIP_RELEASES?.windows?.version||'0.1.418')}</span></div></div><p class="ag-native-update-detail">${t('Во время обновления программа перезапустится.')}</p><div class="ag-native-update-actions">${button('Назад')}${action('Установить',3)}</div></div>`:`<div class="ag-native-path">${t('Настройки')} › ${t('Обновление')}</div><div class="ag-native-update-settings">${option('Автоматически проверять обновления',true,0)}${segment(['Раз в день','Раз в неделю','Раз в месяц'],0,1)}${button('Проверить обновления',2,3)}</div>`;break;
+   case 'updates':html=step===3?`<div class="ag-native-update-panel" aria-label="${t('Обновление готово')}"><div class="ag-native-update-head"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24 L21 31 L34 17"/></svg><strong>${t('Обновление готово')}</strong></div><small>${t('example')}</small><div class="ag-native-update-table"><div><span>${t('Текущая версия')}</span><span>0.1.423</span></div><div><span>${t('Новая версия')}</span><span>${esc(window.ALTSIP_RELEASES?.windows?.version||'0.1.424')}</span></div></div><p class="ag-native-update-detail">${t('Во время обновления программа перезапустится.')}</p><div class="ag-native-update-actions">${button('Назад')}${action('Установить',3)}</div></div>`:`<div class="ag-native-path">${t('Настройки')} › ${t('Обновление')}</div><div class="ag-native-update-settings">${option('Автоматически проверять обновления',true,0)}${segment(['Раз в день','Раз в неделю','Раз в месяц'],0,1)}${button('Проверить обновления',2,3)}</div>`;break;
    case 'diagnostics':html=`<div class="ag-native-back">‹ &nbsp; ${esc((conciseCopy[locale]||conciseCopy.en).diagnostics[0])}</div><p class="ag-native-coming">${esc((conciseCopy[locale]||conciseCopy.en).diagnostics[1])}</p>`;break;
   }
   return `<div class="ag-current-scene-inner" role="group" aria-label="${esc(id==='install'?(conciseCopy[locale]||conciseCopy.en).install[0]:(copy[locale]||copy.en)[topics.findIndex(topic=>topic[0]===id)].split('|')[0])}">${html}</div>`;
@@ -351,6 +574,6 @@
  };
  window.AltSIPGuideCurrent={
   topics:topics.map(([id,group,view],index)=>({id,group,view,scene:true,current:index,steps:[]})),
-  text:(locale,index)=>{if(topics[index]?.[0]==='window-clone'){const c=cloneCopy[locale]||cloneCopy.en;return [c.title,c.intro];}const parts=(copy[locale]||copy.en)[index].split('|');const local=conciseCopy[locale]||conciseCopy.en;const key={0:'install',2:'cloud',3:'pro',8:'updates',9:'diagnostics'}[index];if(key==='install')return [local.install[0],local.install[1]+' '+(installFinish[locale]||installFinish.en)];if(key)return local[key];return parts;},steps,sceneView,demoTarget,label:nativeLabel,renderScene:renderNativeScene
+  text:(locale,index)=>{if(topics[index]?.[0]==='window-clone'){const c=cloneCopy[locale]||cloneCopy.en;return [c.title,c.intro];}const parts=(copy[locale]||copy.en)[index].split('|');const local=conciseCopy[locale]||conciseCopy.en;const key={0:'install',2:'cloud',3:'pro',8:'updates',9:'diagnostics'}[index];if(key==='install')return [local.install[0],local.install[1]+' '+(installFinish[locale]||installFinish.en)];if(key)return local[key];return parts;},notes:l=>instructions[l]||instructions.en,steps,sceneView,demoTarget,label:nativeLabel,renderScene:renderNativeScene
  };
 })();

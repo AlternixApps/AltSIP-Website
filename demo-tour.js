@@ -11,14 +11,11 @@
  }
  // Keep filters off the preserve-3d ancestor: they flatten its extrusion.
  const TURN_DURATION=1120;
- // Three turns with a long, even middle phase; the final rebound is only 12 degrees.
+ // Keep the content swap behind the shell in one continuous revolution.
  const turnFrames=[
-  {transform:'rotateY(0deg)',offset:0,easing:'ease-in'},
-  {transform:'rotateY(45deg)',offset:.1,easing:'linear'},
-  {transform:'rotateY(995deg)',offset:.8,easing:'cubic-bezier(.2,.6,.25,1)'},
-  {transform:'rotateY(1092deg)',offset:.94,easing:'ease-in-out'},
-  {transform:'rotateY(1077deg)',offset:.98,easing:'ease-out'},
-  {transform:'rotateY(1080deg)',offset:1}
+  {transform:'rotateY(0deg)',offset:0,easing:'cubic-bezier(.4,0,.7,.48)'},
+  {transform:'rotateY(180deg)',offset:.5,easing:'cubic-bezier(.3,.52,.6,1)'},
+  {transform:'rotateY(360deg)',offset:1}
  ];
  class TransitionController {
   constructor(element,allowed,{duration=TURN_DURATION,blur=true}={}){this.element=element;this.allowed=allowed;this.duration=duration;this.blur=blur;this.animations=[];this.morphAnimations=[];}
@@ -45,7 +42,7 @@
   if(host.__altSipTour)return host.__altSipTour;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let active=false,inView=false,destroyed=false,started=false,timeline;
-  const turn=new TransitionController(turnElement,()=>!reduced.matches);
+  const turn=new TransitionController(turnElement,()=>!reduced.matches,{blur:false});
   host.inert=true;host.setAttribute('aria-hidden','true');
   function step(at,action,value){return{at,run(){host.dataset.scene=action;if(action==='turn')turn.turn();else if(action==='compact'){host.dataset.tourMorph='compact';demo.present(action,value);}else if(action==='morph-end')delete host.dataset.tourMorph;else if(action!=='cycle'){if(action==='reset'||action==='history-detail')delete host.dataset.tourMorph;demo.present(action,value);}}};}
   const dial=(at,number)=>[step(at,'number',''),...[...number].map((n,i)=>step(at+90*(i+1),'digit',n))];

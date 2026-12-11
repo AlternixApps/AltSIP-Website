@@ -249,7 +249,7 @@
     {id:'call-links',group:'daily',label:'callLinkTitle',view:'call-links',hint:'callLinkHint',after:'callLinkLimit',steps:[['callLinkEnable','callLinkEnableHelp'],['callLinkDefaults','callLinkDefaultsHelp'],['callLinkReview','callLinkReviewHelp'],['callLinkConfirm','callLinkConfirmHelp']]},
     {id:'transfer',group:'daily',label:'Transfer call',view:'transfer',hint:'transfer',steps:[['Transfer destination','guideTransferDestination'],['Blind transfer','guideBlind'],['Attended transfer','guideAttended']]},
     {id:'conference',group:'daily',label:'Merge calls',view:'conference',hint:'conferenceHint',steps:[['Merge calls','mergeHelp'],['Split conference','guideSplit']]},
-    {id:'quality',group:'daily',label:'Connection quality',view:'quality-metrics',hint:'quality',steps:[['Connection quality','guideQuality'],['Codec','guideQualityCodec'],['RTP packets','guideQualityRtp'],['Audio stream','guideQualityBitrate'],['Packet loss','guideQualityLoss'],['Jitter','guideQualityJitter'],['RTT','guideQualityRtt'],['Network score','guideQualityScore']]},
+    {id:'quality',group:'daily',label:'Network score',view:'quality-metrics',hint:'quality',steps:[['Network score','guideQuality'],['Codec','guideQualityCodec'],['RTP packets','guideQualityRtp'],['Audio stream','guideQualityBitrate'],['Packet loss','guideQualityLoss'],['Jitter','guideQualityJitter'],['RTT','guideQualityRtt'],['Network score','guideQualityScore']]},
     {id:'number',group:'settings',label:'Number processing',view:'number',hint:'numberHint',steps:[['Remove spaces from dial string','removeSpacesHelp'],['Remove leading +','guidePlus']]},
     {id:'notifications',group:'settings',label:'Notifications',view:'notifications',hint:'notifyHint',steps:[['Notifications','notificationsHelp'],['System','Windows notification sound. Change it in system settings.'],['AltSIP','AltSIP notification sound.'],['Silent','Silent notifications. Ringtone, keypad and hangup sounds stay unchanged.']]},
     {id:'compact',group:'daily',label:'Compact mode',view:'compact',hint:'compact',steps:[['Compact mode','compact']]},
@@ -305,9 +305,33 @@
       const items=topics.filter(topic=>topic.group===group);
       if(items.length)navGroups.push({group,items});
     }
-    function renderNav(){ $('.ag-heading').innerHTML=`<h1>${esc(c('title'))}</h1>`;
+    const tips=()=>window.AltSIPGuideCurrent?.notes?.(locale)||{};
+    function filterTopics(value){
+      const query=value.trim().toLocaleLowerCase();
+      let found=0;
+      for(const b of host.querySelectorAll('.ag-topics [data-topic]')){
+        const topic=topics.find(item=>item.id===b.dataset.topic);
+        const haystack=[...topicText(topic),tips()[topic.id],...(topic.scene?window.AltSIPGuideCurrent.steps(locale,topic.id).flat():topic.steps.flat().map(n))];
+        b.hidden=!!query&&!haystack.join(' ').toLocaleLowerCase().includes(query);
+        if(!b.hidden)found++;
+      }
+      const empty=$('.ag-empty');
+      if(empty)empty.hidden=found>0;
+    }
+    function renderNav(){ $('.ag-heading').innerHTML=`<h1>${esc(c('title'))}</h1><input type="search" class="ag-search" aria-label="${esc(tips().search)}" placeholder="${esc(tips().search)}">`;
       $('.ag-topics').setAttribute('aria-label',c('topics'));
+      $('.ag-search')?.addEventListener('input',e=>filterTopics(e.target.value));
+      $('.ag-search')?.addEventListener('keydown',e=>{
+        if(e.key!=='Enter'||e.isComposing)return;
+        const query=e.target.value.trim().toLocaleLowerCase();
+        const hits=[...host.querySelectorAll('.ag-topics button:not([hidden])')];
+        const name=b=>b.textContent.trim().toLocaleLowerCase();
+        const best=hits.find(b=>name(b)===query)||hits.find(b=>name(b).startsWith(query))||hits[0];
+        if(best?.dataset.topic===selected.id){e.target.value='';filterTopics('');}
+        best?.click();
+      });
       $('.ag-topics').innerHTML=navGroups.map(({group,items})=>`<div class="ag-topic-group" role="group" aria-label="${esc(c(group)||n('Appearance'))}">${items.map(t=>`<button type="button" data-topic="${t.id}" aria-current="${t===selected?'true':'false'}"><span>${esc(topicText(t)[0])}</span></button>`).join('')}</div>`).join('');
+      $('.ag-topics').insertAdjacentHTML?.('beforeend',`<span class="ag-empty" role="status" hidden>${esc(tips().none)}</span>`);
     }
     function renderArticle(animate=false){
       const article=$('.ag-article');
@@ -320,7 +344,7 @@
       const [title,...currentSteps]=topicText(selected);
       const currentMarkup=!selected.scene&&currentSteps.length?`<ol class="ag-current-steps">${currentSteps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`:'';
       const guideSteps=selected.scene?window.AltSIPGuideCurrent.steps(locale,selected.id):selected.steps.filter(([,help])=>help).map(([label,help])=>[n(label),n(help)]);
-      article.innerHTML=`<div class="ag-article-inner"><h2>${esc(title)}</h2>${currentMarkup}${showLead&&lead?`<p class="ag-lead">${esc(lead)}</p>`:''}${guideSteps.length?`<dl class="ag-fields">${guideSteps.map(([label,help],i)=>`<div class="ag-step${(selected.id==='advanced'?[4,6,10,12,13,14,16,17,22]:selected.id==='record'?[5,7,8]:[]).includes(i)?' ag-step-group-start':''}" data-step="${i}" role="button" tabindex="0" aria-current="${i===stepIndex}"><dt>${esc(label)}</dt>${help?`<dd>${esc(help)}</dd>`:''}</div>`).join('')}</dl>`:''}${selected.after?`<p class="ag-after">${esc(c(selected.after))}</p>`:''}<button type="button" class="ag-next" data-next>${esc(c('next'))} <span aria-hidden="true">→</span></button></div>`;
+      article.innerHTML=`<div class="ag-article-inner"><h2>${esc(title)}</h2>${currentMarkup}${showLead&&lead?`<p class="ag-lead">${esc(lead)}</p>`:''}${tips()[selected.id]?`<p class="ag-note">${esc(tips()[selected.id])}</p>`:''}${guideSteps.length?`<dl class="ag-fields">${guideSteps.map(([label,help],i)=>`<div class="ag-step${(selected.id==='advanced'?[4,6,10,12,13,14,16,17,22]:selected.id==='record'?[5,7,8]:[]).includes(i)?' ag-step-group-start':''}" data-step="${i}" role="button" tabindex="0" aria-current="${i===stepIndex}"><dt>${esc(label)}</dt>${help?`<dd>${esc(help)}${selected.id==='pro-devices'&&i===7?' '+esc(tips().device):''}</dd>`:''}</div>`).join('')}</dl>`:''}${selected.after?`<p class="ag-after">${esc(c(selected.after))}</p>`:''}<button type="button" class="ag-next" data-next>${esc(c('next'))} <span aria-hidden="true">→</span></button></div>`;
       $('.ag-article-inner').classList.add('ag-arrive');
       // Keep natural height: a clipped height tween cuts off text and the
       // selected-step accent during rapid navigation.
@@ -369,6 +393,38 @@
       scene.querySelectorAll('[data-scene-wallet]').forEach(node=>node.setAttribute('aria-pressed',String(Number(node.dataset.sceneWallet)===exampleWallet)));
       scene.querySelectorAll('[data-qr-kind]').forEach(node=>node.toggleAttribute('hidden',Number(node.dataset.qrKind)!==exampleWallet));
     }
+    let statRange=0;
+    function showStats(scene,range){
+      statRange=range;
+      const [ok,fail,answered,missed,minutes]=[[18,6,10,2,42],[72,24,40,8,168],[162,54,90,18,378]][range];
+      const label=key=>window.AltSIPGuideCurrent.label(locale,key);
+      const values={ok,fail,in:answered,miss:missed,time:minutes+' '+label('мин'),out:ok+fail,incoming:answered+missed,total:ok+fail+answered+missed};
+      for(const [key,value] of Object.entries(values))scene.querySelector('[data-stat-'+key+']').textContent=value;
+      scene.querySelectorAll('[data-scene-range]').forEach(node=>node.setAttribute('aria-pressed',String(+node.dataset.sceneRange===range)));
+      const chart=scene.querySelector('.ag-chart');
+      const weights=range===0?[1,4,3,6,2,5,3,2]:range===1?[2,6,3,5,4,1,2]:Array.from({length:30},(_,i)=>1+(i*7+i*i)%11);
+      const sum=weights.reduce((x,y)=>x+y,0);
+      let tally=0;
+      const bins=weights.map((weight,i)=>{
+        const share=n=>Math.round((tally+weight)*n/sum)-Math.round(tally*n/sum);
+        const entry={when:range===0?String(9+i).padStart(2,'0')+':00':(range===1?i+24:i+1)+'.11',ok:share(ok+answered),fail:share(fail+missed),minutes:share(minutes)};
+        tally+=weight;return entry;
+      });
+      const peak=Math.max(...bins.map(x=>x.ok+x.fail));
+      chart.innerHTML=`<small>${esc(range?tips().daily:tips().hourly)}</small><div class="ag-bars"></div><output></output>`;
+      const bars=chart.querySelector('.ag-bars'),output=chart.querySelector('output');
+      for(const x of bins){
+        const b=document.createElement('button');b.type='button';
+        const caption=`${x.when} · ${label('Соединены')} ${x.ok} · ${label('Без соединения')} ${x.fail} · ${x.minutes} ${label('мин')}`;
+        b.setAttribute('aria-label',caption);
+        for(const v of [x.fail,x.ok]){
+          const bar=document.createElement('span');bar.style.height=100*v/peak+'%';b.append(bar);
+        }
+        const choose=()=>{bars.querySelector('[aria-current]')?.removeAttribute('aria-current');b.setAttribute('aria-current','true');output.textContent=caption};
+        for(const event of ['focus','pointerenter','click'])b.addEventListener(event,choose);
+        bars.append(b);if(x===bins[0])choose();
+      }
+    }
     function renderCallLinkFixture(){
       const slot=$('.ag-demo-slot');
       const stage=$('.ag-stage');
@@ -382,6 +438,7 @@
         scene.innerHTML=window.AltSIPGuideCurrent.renderScene(locale,shown.id,stepIndex,window.AltSIPDemo?.translate);
         if(shown.id==='pro-devices')applyPaymentExample(scene);
         stage.append(scene);
+        if(shown.id==='statistics')showStats(scene,statRange);
         $('.ag-preview').style.width='';
       }
     }
@@ -434,9 +491,20 @@
       clearTimeout(transitionTimer);
       transitionTimer=setTimeout(()=>{stage.classList.remove('ag-entering');transitionPhase='idle';},240);
     }
-    function select(id){
+    function select(id,navigate=true){
       const next=topics.find(t=>t.id===id);if(!next||next===selected)return;
        selected=next;stepIndex=0;
+      const search=$('.ag-search');
+      if(search?.value){search.value='';filterTopics('');}
+      if(navigate&&window.history)window.history.pushState({view:'guide'},'',location.pathname+location.search+'#'+id);
+      requestAnimationFrame(()=>{
+        const nav=$('.ag-topics'),active=nav.querySelector?.('[aria-current=true]');
+        if(active){
+          if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=active.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-active.offsetWidth)/2;
+          if(nav.scrollHeight>nav.clientHeight)nav.scrollTop+=active.getBoundingClientRect().top-nav.getBoundingClientRect().top-nav.clientHeight/2;
+        }
+        if(navigate||host.getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:'instant'});
+      });
       $('.ag-topics').querySelectorAll('[data-topic]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.topic===id)));
       const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       renderArticle(!reduced);
@@ -462,9 +530,7 @@
       if(button.hasAttribute('data-scene-step')){activateStep(Number(button.dataset.sceneStep));return;}
       if(button.hasAttribute('data-scene-range')){
         const scene=button.closest('.ag-current-scene');
-        scene?.querySelectorAll('[data-scene-range]').forEach(node=>node.setAttribute('aria-pressed',String(node===button)));
-        const values=[[18,6,10,2,42],[72,24,40,8,168],[162,54,90,18,378]][Number(button.dataset.sceneRange)]||[18,6,10,2,42];
-        ['ok','fail','in','miss','time'].forEach((name,index)=>{const node=scene?.querySelector('[data-stat-'+name+']');if(node)node.textContent=String(values[index])+(name==='time'?' '+window.AltSIPGuideCurrent.label(locale,'мин'):'');});
+        showStats(scene,Number(button.dataset.sceneRange));
         return;
       }
       if(button.hasAttribute('data-scene-plan')){
@@ -487,7 +553,7 @@
     observer=new ResizeObserver(()=>{const next=$('.ag-layout').clientWidth;if(next!==layoutWidth){layoutWidth=next;fit();}});observer.observe($('.ag-layout'));demo.setCompactLayout(compactLayout);fit();
     function onViewportResize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{fit();highlightStep(true);});}
     window.addEventListener('resize',onViewportResize,{passive:true});
-    const api={setLocale(code){const next=String(code||'').toLowerCase().split(/[-_]/)[0];if(!languages.includes(next)||next===locale)return;locale=next;demo.setLocale(locale);renderNav();renderArticle();renderCallLinkFixture();fit();highlightStep();},setTheme(){demo.setTheme('light');},select,resize:fit,destroy(){window.removeEventListener('resize',onViewportResize);observer.disconnect();clearTimeout(articleTimer);clearTimeout(transitionTimer);cancelAnimationFrame(articleFrame);cancelAnimationFrame(resizeFrame);demo.destroy();host.innerHTML='';host.classList.remove('ag-guide');delete host.__altSipGuide;}};
+    const api={setLocale(code){const next=String(code||'').toLowerCase().split(/[-_]/)[0];if(!languages.includes(next)||next===locale)return;locale=next;demo.setLocale(locale);renderNav();renderArticle();renderCallLinkFixture();fit();highlightStep();},setTheme(){demo.setTheme('light');},select,topic:()=>selected.id,resize:fit,destroy(){window.removeEventListener('resize',onViewportResize);observer.disconnect();clearTimeout(articleTimer);clearTimeout(transitionTimer);cancelAnimationFrame(articleFrame);cancelAnimationFrame(resizeFrame);demo.destroy();host.innerHTML='';host.classList.remove('ag-guide');delete host.__altSipGuide;}};
     host.__altSipGuide=api;return api;
   }
   window.AltSIPGuide={mount,help:(key,locale)=>guideHelp[key]?.[locale]||guideHelp[key]?.en};
