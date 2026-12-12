@@ -457,12 +457,19 @@
         $('.ag-preview').style.width='';
       }
     }
+    function emphasize(target){
+      if(!target)return;
+      const style=window.getComputedStyle?.(target);
+      if(style&&['TopLeft','TopRight','BottomLeft','BottomRight'].every(c=>parseFloat(style['border'+c+'Radius'])===0))
+        target.classList.add('ag-flat-target');
+      target.classList.add('ag-control-highlight');
+    }
     function highlightStep(scroll=false){
       const slot=$('.ag-demo-slot');
-      slot.querySelectorAll?.('.ag-control-highlight').forEach(node=>node.classList.remove('ag-control-highlight'));
+      slot.querySelectorAll?.('.ag-control-highlight').forEach(node=>node.classList.remove('ag-control-highlight','ag-flat-target'));
       const scene=$('.ag-current-scene');
-      scene?.querySelectorAll('.ag-control-highlight').forEach(node=>node.classList.remove('ag-control-highlight'));
-      scene?.querySelector(`[data-guide-target="${stepIndex}"]`)?.classList.add('ag-control-highlight');
+      scene?.querySelectorAll('.ag-control-highlight').forEach(node=>node.classList.remove('ag-control-highlight','ag-flat-target'));
+      emphasize(scene?.querySelector(`[data-guide-target="${stepIndex}"]`));
       if(scene)return;
       const item=selected.scene?window.AltSIPGuideCurrent.demoTarget(selected.id,stepIndex):stepTargets[selected.id]?.[stepIndex];
       const selector=typeof item==='string'?item:item?.selector;
@@ -471,7 +478,7 @@
       if(target.matches?.('[data-key="transport"],[data-key="recordingFormat"],[data-key="recordingMode"]:not([data-value]),[data-key="recordingStart"]'))target=target.closest('.sd-segment')||target;
       else if(target.matches?.('[data-key="recordingMode"][data-value],[data-key="notificationSoundMode"][data-value]'))target=target.closest('.sd-segment-slot')||target;
       else if(target.matches?.('.sd-account-grip'))target=target.closest('.sd-account-card')||target;
-      target.classList.add('ag-control-highlight');
+      emphasize(target);
       if(!scroll)return;
       const scroller=target.closest('.sd-settings-scroll,.sd-account-form,.sd-recording-list,.sd-list-items,.sd-detail');
       if(scroller&&scroller.scrollHeight>scroller.clientHeight+1){const targetBox=target.getBoundingClientRect(),box=scroller.getBoundingClientRect();scroller.scrollTop+=targetBox.top-box.top-(box.height-targetBox.height)/2;}
