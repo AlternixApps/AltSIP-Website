@@ -557,8 +557,8 @@
       if(visible.tech)for(const kind of ['signal','media'])if(Math.abs(securityProgress[kind]-securityTarget[kind])>.002){securityProgress[kind]=reduced.matches?securityTarget[kind]:approach(securityProgress[kind],securityTarget[kind],dt);if(Math.abs(securityProgress[kind]-securityTarget[kind])<.02)securityProgress[kind]=securityTarget[kind];securityDirty=true}
       if(visible.tech&&securityDirty)secGeometry();
       if(visible.calls&&callDirty){drawCall();callDirty=false}
-      if(visible.tech&&reduced.matches)drawSecurity(motion,curvesCache);
-      if(miniPaintDue(now,lastMini)){lastMini=now;if(running('tech'))drawSecurity(motion,curvesCache);if(running('calls'))paintWave(callCanvas,motion*.42);if(running('tech'))paintWave(securityCanvas,motion*.32)}
+      if(visible.tech)drawSecurity(motion,curvesCache);
+      if(miniPaintDue(now,lastMini)){lastMini=now;if(running('calls'))paintWave(callCanvas,motion*.42);if(running('tech'))paintWave(securityCanvas,motion*.32)}
       schedule();
     }
     function cancelWake(){if(wakeTimer)clearTimeout(wakeTimer);wakeTimer=0}
@@ -566,7 +566,7 @@
       if(destroyed)return;
       const kind=sceneFrameKind({enabled,hidden:document.hidden,reduced:reduced.matches,visibleCalls:visible.calls,visibleTech:visible.tech,callDirty,securityDirty,unsettled:poseUnsettled(current,target),securityUnsettled:['signal','media'].some(k=>Math.abs(securityProgress[k]-securityTarget[k])>.002)});
       if(kind==='none'){if(raf)cancelAnimationFrame(raf);raf=0;cancelWake();return}
-      if(kind==='raf'){cancelWake();if(!raf)raf=requestAnimationFrame(frame);return}
+      if(kind==='raf'||running('tech')){cancelWake();if(!raf)raf=requestAnimationFrame(frame);return}
       if(raf)return;
       if(!wakeTimer){
         const delay=miniWakeDelay(performance.now(),lastMini);

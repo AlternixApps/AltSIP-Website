@@ -32,6 +32,7 @@
   let lastGraphTime=null,graphElapsed=0,visibleElapsed=0,history=starting.slice(),previousValue=3.58,nextValue=4.28,qualityStep=0;
   const animations=new Set();
   const query=selector=>host.querySelector(selector);
+  const shown=i=>!mobile?.matches||i===selected;
   const canRun=()=>active&&inView&&!document.hidden&&!media?.matches&&!destroyed;
   const later=(fn,delay)=>window.setTimeout(fn,delay);
   const clockNow=()=>window.performance?.now?.()??Date.now();
@@ -50,12 +51,12 @@
    if(canRun()&&page===0){
     animations.forEach(animation=>animation.play?.());
     lastGraphTime=null;
-    graphTimer=later(graphTick,34);
-    codecTimer=later(codecTick,650);
-    scheduleNumber(sceneRemaining??numberStages[numberStep].delay);
+    if(shown(0))graphTimer=later(graphTick,34);
+    if(shown(1))codecTimer=later(codecTick,650);
+    if(shown(2))scheduleNumber(sceneRemaining??numberStages[numberStep].delay);
     if(numberStages[numberStep].phase==='calling')callingStartedAt=clockNow();
    }
-   if(canRun()&&page>0)galleryStates.forEach((state,index)=>{if(state.visible)scheduleGallery(index,state.remaining??window.AltSIPFeatureGallery.timeline(page,index)[state.step][1]);});
+   if(canRun()&&page>0)galleryStates.forEach((state,index)=>{if(shown(index)&&state.visible)scheduleGallery(index,state.remaining??window.AltSIPFeatureGallery.timeline(page,index)[state.step][1]);});
   }
   function scheduleGallery(index,delay){const state=galleryStates[index];state.deadline=clockNow()+delay;state.remaining=null;state.timer=later(()=>galleryTick(index),delay);}
   function galleryTick(index){const state=galleryStates[index];if(!state)return;state.timer=0;if(!canRun()||page===0||!state.visible)return;
@@ -131,7 +132,7 @@
     const callTimer=query('.pd-call-timer');if(callTimer)callTimer.textContent=`00:0${seconds}`;
    }
    curve(history,graphElapsed/1700,nextValue);
-   graphTimer=later(graphTick,34);
+   if(shown(0))graphTimer=later(graphTick,34);
   }
   function reorder(){
    const list=query('.pd-codec-list');if(!list?.children)return;
@@ -278,13 +279,13 @@
    const cards=arts.map(({art,labels},i)=>{
     const sentences=[labels[2]];
     const open=mobile?.matches||i===selected;
-    return `<article class="pd-card" data-pd-card="${i}" data-open="${open}"><button class="pd-card-button" type="button" aria-expanded="${open}" aria-controls="${id}-panel-${i}" data-pd-select="${i}" ${mobile?.matches?'aria-disabled="true" tabindex="-1"':''}><span class="pd-card-label"><strong>${escape(labels[0])}</strong><small>${escape(labels[1])}</small></span></button><div class="pd-card-content" id="${id}-panel-${i}" aria-hidden="${!open}" ${page>0&&!open?'inert':''}><div class="pd-card-art">${art}</div><div class="pd-card-copy"><p>${sentences.map(sentence=>`<span>${escape(sentence)}</span>`).join('')}</p></div></div></article>`;
+    return `<article class="pd-card" data-pd-card="${i}" ${shown(i)?'':'hidden'} data-open="${open}"><button class="pd-card-button" type="button" aria-expanded="${open}" aria-controls="${id}-panel-${i}" data-pd-select="${i}" ${mobile?.matches?'aria-disabled="true" tabindex="-1"':''}><span class="pd-card-label"><strong>${escape(labels[0])}</strong><small>${escape(labels[1])}</small></span></button><div class="pd-card-content" id="${id}-panel-${i}" aria-hidden="${!open}" ${page>0&&!open?'inert':''}><div class="pd-card-art">${art}</div><div class="pd-card-copy"><p>${sentences.map(sentence=>`<span>${escape(sentence)}</span>`).join('')}</p></div></div></article>`;
    }).join('');
-   return `<section class="pd-section" aria-labelledby="${id}-heading"><div class="pd-heading"><h2 id="${id}-heading">${escape(t[0])}</h2></div><div class="pd-grid" id="${id}-slides" data-slide="${page}">${cards}</div>${window.AltSIPFeatureGallery?`<nav class="pd-nav" aria-label="${escape(t[0])}"><button type="button" data-pd-page="-1" aria-controls="${id}-slides" aria-label="${escape(words[0])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><span aria-live="polite">${page+1} / 3</span><button type="button" data-pd-page="1" aria-controls="${id}-slides" aria-label="${escape(words[1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></nav>`:""}</section>`;
+   return `<section class="pd-section" aria-labelledby="${id}-heading"><div class="pd-heading"><h2 id="${id}-heading">${escape(t[0])}</h2></div><div class="pd-grid" id="${id}-slides" data-slide="${page}">${cards}</div>${window.AltSIPFeatureGallery?`<nav class="pd-nav" aria-label="${escape(t[0])}"><button type="button" data-pd-page="-1" aria-controls="${id}-slides" aria-label="${escape(words[0])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><span aria-live="polite">${mobile?.matches?(page*3+selected+1)+' / 9':(page+1)+' / 3'}</span><button type="button" data-pd-page="1" aria-controls="${id}-slides" aria-label="${escape(words[1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></nav>`:""}</section>`;
   }
   function render(){
    clearMotion();animations.forEach(animation=>animation.cancel?.());animations.clear();observer?.disconnect();galleryObserver?.disconnect();
-   numberStep=0;galleryStates=page?Array.from({length:3},()=>({step:0,timer:0,deadline:0,remaining:null,visible:true})):[];callingElapsed=0;callingStartedAt=0;host.innerHTML=markup();curve(history,graphElapsed/1700,nextValue);
+   numberStep=0;sceneRemaining=null;galleryStates=page?Array.from({length:3},()=>({step:0,timer:0,deadline:0,remaining:null,visible:true})):[];callingElapsed=0;callingStartedAt=0;host.innerHTML=markup();curve(history,graphElapsed/1700,nextValue);
    if(page>0)host.querySelectorAll('.fg-scene').forEach((scene,index)=>window.AltSIPFeatureGallery.advance(scene,page,index,media?.matches?window.AltSIPFeatureGallery.timeline(page,index).length-3:0,locale));
    const source=query('.pd-number-source input');if(source)source.value='+1 202 555 0142';
    if(media?.matches){const scene=query('.pd-number-scene'),source=query('.pd-number-source input'),target=query('.pd-number-target input');if(scene)scene.dataset.phase='ready';if(source)source.value='';if(target)target.value='12025550142';}
@@ -294,13 +295,17 @@
     if(page>0){galleryObserver=new window.IntersectionObserver(entries=>{entries.forEach(entry=>{const state=galleryStates[Number(entry.target.dataset.pdCard)];if(state)state.visible=entry.isIntersecting;});refresh();},{threshold:.02});host.querySelectorAll('.pd-card').forEach(card=>galleryObserver.observe(card));}
    }else{inView=true;if(page===0)measureNumber();refresh();}
    resizeObserver?.disconnect();
-   if(typeof window.ResizeObserver==='function'){resizeObserver=new window.ResizeObserver(()=>{if(inView)measureNumber(true);});if(page===0)resizeObserver.observe(query('.pd-number-scene'));}
+   if(typeof window.ResizeObserver==='function'){resizeObserver=new window.ResizeObserver(()=>{if(inView&&shown(2))measureNumber(true);});if(page===0&&shown(2))resizeObserver.observe(query('.pd-number-scene'));}
   }
   function onClick(event){
    const button=event.target.closest?.('button');if(!button||!host.contains(button))return;
    if(button.dataset.pdPage){
     const direction=Number(button.dataset.pdPage);
-    page=(page+direction+3)%3;selected=0;render();
+    if(mobile?.matches){
+     const slide=(page*3+selected+direction+9)%9;
+     page=Math.floor(slide/3);selected=slide%3;
+    }else{page=(page+direction+3)%3;selected=0;}
+    render();
     const grid=query('.pd-grid');
     if(!media?.matches)grid.animate?.([{opacity:.45,transform:`translateX(${direction*14}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
     query(`[data-pd-page="${direction}"]`)?.focus({preventScroll:true});

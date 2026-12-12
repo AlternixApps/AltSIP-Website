@@ -339,7 +339,7 @@
 
 /* These stages have explicit heights at each breakpoint, so skipped descendants
    never alter the scroll geometry when the scene enters the viewport. */
-.hp-compact-stage,.hp-list-scene,.pd-card,.cs-call-stage,.cs-security-stage{content-visibility:auto}
+.hp-compact-stage,.hp-list-scene,.cs-call-stage,.cs-security-stage{content-visibility:auto}
 .hp-modes{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%}
 .hp-modes button{position:relative;z-index:1;white-space:normal}
 .hp-mode-track{z-index:0}

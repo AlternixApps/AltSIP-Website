@@ -32,7 +32,56 @@
     const total=Math.max(.001,duration),v=view(position,total);
     return clamp((v.start+clamp(fraction,0,1)*v.span)/total,0,1);
   }
-  function render(canvas,{waves=[],weights=[1],position=0,playing=false,clean=0,record=false,reduced=false,muted=false,dark=false,accent='#168d75',tone=null,motionTime,cleanVariant='plush',density='full',contour='natural',warmth=0,pixelRatio=typeof devicePixelRatio==='number'?devicePixelRatio:1}={}){
+  // For sustained slow paints, cache the expensive dashed paths in an atlas.
+  // The timeline, per-strand samples, amplitude, pulse and opacity remain live.
+  function atlas(state,spacing,h,ratio,colors,gray,green){
+    const key=[spacing,h,ratio,gray,green,...colors].join('|');
+    if(state.atlas?.key===key)return state.atlas;
+    const levels=[2,4,6,8,11,15,20,26,33,41,51,63,78,96,118,145,178,220];
+    const scale=ratio*1.5,cell=Math.ceil((spacing*1.5+3)*scale),width=cell/scale;
+    const height=Math.ceil((Math.min(220,h*.5)*2+6)*scale);
+    const active=levels.filter((e,i)=>!i||levels[i-1]<h*.44);
+    const sheet=typeof OffscreenCanvas==='function'?new OffscreenCanvas(cell*active.length,height*2):document.createElement('canvas');
+    sheet.width=cell*active.length;sheet.height=height*2;
+    const c=sheet.getContext('2d');if(!c)return null;
+    active.forEach((extent,i)=>{
+      for(let mode=0;mode<2;mode++){
+        c.setTransform(scale,0,0,scale,(i+.5)*cell,(mode+.5)*height);
+        const e=Math.min(extent,h*.5);active[i]=e;
+        if(mode){
+          const g=c.createLinearGradient(0,-e,0,e);
+          [0,.2,.45,.6,.85,1].forEach((v,j)=>g.addColorStop(v,colors[j]));
+          const b=Math.min(2.1,spacing*.27);
+          c.globalAlpha=1;c.fillStyle=g;c.beginPath();c.moveTo(0,-e);
+          c.bezierCurveTo(b*.3,-e*.4,b,-e*.2,b,0);c.bezierCurveTo(b,e*.25,b*.1,e*.6,0,e);
+          c.bezierCurveTo(-b*.3,e*.4,-b,e*.2,-b,0);c.bezierCurveTo(-b,-e*.2,-b*.1,-e*.6,0,-e);c.fill();
+        }
+        c.strokeStyle=mode?green:gray;
+        for(let layer=mode?-1:-2;layer<=(mode?1:2);layer++){
+          const l=Math.abs(layer),x=spacing*layer*(mode?.29:.21),a=e*(mode?.92:1-l*.035);
+          c.lineWidth=mode?.65:l?1:1.5;c.globalAlpha=mode?(l?.3:.216):.69-l*.12;
+          c.setLineDash(mode?[.7,1.6]:[1,2.2+l*.45]);
+          c.beginPath();c.moveTo(x,-a);
+          c.bezierCurveTo(mode?x+layer*spacing*.13:spacing*.3,-a*.2,mode?x-layer*spacing*.1:-spacing*.25,a*.3,x,a);c.stroke();
+        }
+      }
+    });
+    return state.atlas={key,sheet,cell,width,height,active,scale};
+  }
+  function paintCached(ctx,tiles,strands,clean,muted,record){
+    const {sheet,cell,width,height,active,scale}=tiles;
+    for(const {x,edge,strandMid,extent} of strands){
+      let i=0;while(i+1<active.length&&active[i]<extent)i++;
+      const margin=1.5/scale,srcH=(active[i]+margin)*2*scale,dstH=srcH/scale*extent/active[i];
+      for(let mode=0;mode<=1;mode++){
+        const opacity=mode?(record?1:clean)*(muted?.22:1):record?0:(1-clean)*(muted?.25:1);
+        if(opacity<=0)continue;
+        ctx.globalAlpha=opacity*edge;
+        ctx.drawImage(sheet,i*cell,(mode+.5)*height-srcH/2,cell,srcH,x-width/2,strandMid-dstH/2,width,dstH);
+      }
+    }
+  }
+  function render(canvas,{waves=[],weights=[1],position=0,playing=false,cached=false,clean=0,record=false,reduced=false,muted=false,dark=false,accent='#168d75',tone=null,motionTime,cleanVariant='plush',density='full',contour='natural',warmth=0,pixelRatio=typeof devicePixelRatio==='number'?devicePixelRatio:1}={}){
     const size=canvasSize(canvas),w=size.width,h=size.height,mini=density==='mini';
     if(!w||!h)return;
     const ratio=mini?1:Math.min(pixelRatio||1,w<=600?1.25:1.5);
@@ -115,6 +164,18 @@
       const silhouette=mini&&contour==='oval'?Math.pow(Math.sin(Math.PI*x/w),.7):1;
       const extent=height(amp)*edge*(1+pulse)*silhouette;outline.push([x,strandMid,extent]);strands.push({k,x,edge,pulse,strandMid,extent});
     }
+    // Quantize only intermediate tint changes on the slower path. Do not
+    // regenerate a sheet for every frame of a mode crossfade.
+    const useCache=!mini&&cached&&cleanVariant==='plush'&&h<=440&&typeof ctx.drawImage==='function';
+    let tiles=null;
+    if(useCache){
+      const amount=Math.round(warm*5)/5;
+      const pal=[tone?tone+'00':'#32ba9100',tone?tone+'99':dark?'#89d9be99':'#59bc9da0',tone||(dark?'#6ed2b2':accent),tone||(dark?'#6ed2b2':accent),tone?tone+'80':dark?'#89d9be80':'#5cc7a294',tone?tone+'00':'#32ba9100'];
+      const shades=amount?pal.map(c=>warmTone(c,amount)):pal;
+      tiles=atlas(state,spacing,h,ratio,shades,gray,shades[2]);
+    }
+    if(tiles)paintCached(ctx,tiles,strands,clean,muted,record);
+    else{
     if(clean<1&&!record){
       // Interior fibres share exactly the same alpha, width and dash pattern.
       // Painting them as five compound paths avoids hundreds of canvas strokes.
@@ -174,6 +235,7 @@
     if(sideThreads){ctx.strokeStyle=green;ctx.globalAlpha=(muted?.07:.3)*(record?1:clean);ctx.lineWidth=.65;ctx.setLineDash([.7,1.6]);ctx.stroke(threadPaths[0]);}
     if(centerThreads){ctx.strokeStyle=green;ctx.globalAlpha=(muted?.07:.3)*(record?1:clean)*.72;ctx.lineWidth=.6;ctx.setLineDash([.6,2]);ctx.stroke(threadPaths[1]);}
     if(sideThreads||centerThreads)ctx.setLineDash([]);
+    }
     ctx.globalAlpha=muted?.1:.2;ctx.strokeStyle=record||clean>.5?green:gray;ctx.lineWidth=.6;
     for(const sign of [-1,1]){ctx.beginPath();outline.forEach(([x,y,a],i)=>{const py=y+sign*a*.13;i?ctx.lineTo(x,py):ctx.moveTo(x,py);});ctx.stroke();}
     ctx.globalAlpha=1;

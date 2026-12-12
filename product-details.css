@@ -300,3 +300,10 @@
 .fg-scene{height:300px}
 
 @media(max-width:900px){.pd-card:has(.fg-scene):not([data-open=true]){height:430px}}
+
+.pd-grid .pd-card[hidden]{display:none!important}
+.pd-card{contain:layout paint}
+@media(max-width:900px){
+ .pd-section .pd-grid{display:block}
+ .pd-section .pd-card{width:100%}
+}

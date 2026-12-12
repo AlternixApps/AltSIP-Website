@@ -246,7 +246,7 @@
     "login": "Вход",
     "active": "Последняя активность",
     "example": "Пример",
-    "accounts": "В меню активной линии выберите «Отключиться». Профиль останется в списке. Щёлкните по нему или выберите «Подключить». При перезапуске линия подключится сама. Во время звонка отключение заблокировано. Основное окно и клон независимы.",
+    "accounts": "Чтобы отключить SIP-аккаунт, щёлкните по нему правой кнопкой мыши и выберите «Отключиться». Аккаунт останется в списке, но не будет принимать звонки. Чтобы снова подключиться к АТС, нажмите на него или выберите «Подключить». После перезапуска AltSIP подключится сам. Во время звонка отключение недоступно. В клоне и основном окне эта настройка работает отдельно.",
     "window-clone": "В Windows удерживайте своё сочетание и нажмите цифру 1–9, чтобы открыть одну из первых девяти линий в порядке списка.",
     "cloud-sync": "Контакты входят в копию. При восстановлении контакты и история объединяются с местными данными. Закройте клон перед восстановлением.",
     "pro-devices": "Free поддерживает до трёх SIP-линий. Pro открывает дополнительные линии, клонирование и синхронизацию. После истечения Pro вход сохраняется.",
@@ -270,7 +270,7 @@
     "login": "Signed in",
     "active": "Last active",
     "example": "Example",
-    "accounts": "Choose Disconnect on the active line. The profile stays in the list. Click it or choose Connect to reconnect. Restarting reconnects it automatically. Disconnect is unavailable during calls and applies only to this window.",
+    "accounts": "Right-click the active SIP account and choose Disconnect. It stays in the list but stops receiving calls. Click it or choose Connect to reconnect to your PBX. AltSIP reconnects automatically on restart. You cannot disconnect during a call. Each window works independently.",
     "window-clone": "On Windows hold your shortcut and press 1–9 to open one of the first nine lines in list order.",
     "cloud-sync": "The backup includes contacts. Restoring merges contacts and history with local data. Close the clone before restoring.",
     "pro-devices": "Free supports up to three SIP lines. Pro adds more lines, cloning and sync. You stay signed in when Pro expires.",
@@ -294,7 +294,7 @@
     "login": "Вхід",
     "active": "Остання активність",
     "example": "Приклад",
-    "accounts": "Виберіть «Відключитися» в меню активної лінії. Профіль залишиться. Натисніть на нього або виберіть «Підключити». Після перезапуску лінія підключиться сама. Під час дзвінка дію заблоковано. Вікна незалежні.",
+    "accounts": "Клацніть активний SIP-акаунт правою кнопкою миші й виберіть «Відключитися». Акаунт залишиться у списку, але не прийматиме дзвінки. Щоб відновити зв’язок з АТС, натисніть на нього або виберіть «Підключити». Після перезапуску AltSIP підключиться автоматично. Під час дзвінка відключення недоступне. Кожне вікно працює незалежно.",
     "window-clone": "У Windows утримуйте комбінацію клавіш і натисніть 1–9 для однієї з перших дев’яти ліній за порядком списку.",
     "cloud-sync": "Копія містить контакти. Відновлення об’єднує контакти й історію з локальними даними. Спершу закрийте клон.",
     "pro-devices": "Free підтримує до трьох SIP-ліній. Pro додає лінії, клонування й синхронізацію. Після завершення Pro сеанс зберігається.",
@@ -318,7 +318,7 @@
     "login": "Anmeldung",
     "active": "Zuletzt aktiv",
     "example": "Beispiel",
-    "accounts": "Trennen im Menü der aktiven Leitung wählen. Das Profil bleibt erhalten. Anklicken oder Verbinden wählen. Beim Neustart erfolgt die Anmeldung automatisch. Während eines Anrufs ist Trennen gesperrt. Jedes Fenster ist unabhängig.",
+    "accounts": "Klicken Sie mit der rechten Maustaste auf das aktive SIP-Konto und wählen Sie „Trennen“. Es bleibt in der Liste, empfängt aber keine Anrufe. Klicken Sie darauf oder wählen Sie „Verbinden“. Beim Neustart verbindet sich AltSIP automatisch. Während eines Anrufs ist das Trennen gesperrt. Die Einstellung gilt nur für dieses Fenster.",
     "window-clone": "Unter Windows das Tastenkürzel halten und 1–9 drücken, um eine der ersten neun Leitungen in Listenreihenfolge zu öffnen.",
     "cloud-sync": "Die Sicherung enthält Kontakte. Beim Wiederherstellen werden Kontakte und Verlauf mit lokalen Daten zusammengeführt. Zuerst den Klon schließen.",
     "pro-devices": "Free umfasst bis zu drei SIP-Leitungen. Pro ergänzt weitere Leitungen, Klonen und Synchronisierung. Nach Ablauf bleibt die Sitzung aktiv.",
@@ -342,7 +342,7 @@
     "login": "Connexion",
     "active": "Dernière activité",
     "example": "Exemple",
-    "accounts": "Choisissez Déconnecter sur la ligne active. Le profil reste disponible. Cliquez dessus ou choisissez Connecter. La ligne se reconnecte au redémarrage. Action bloquée pendant un appel et propre à chaque fenêtre.",
+    "accounts": "Faites un clic droit sur le compte SIP actif et choisissez « Déconnecter ». Il reste dans la liste mais ne reçoit plus d’appels. Cliquez dessus ou choisissez « Connecter » pour le reconnecter. La reconnexion est automatique au redémarrage. Cette action est indisponible pendant un appel et ne concerne que la fenêtre active.",
     "window-clone": "Sous Windows, maintenez le raccourci et tapez 1 à 9 pour ouvrir une des neuf premières lignes dans l’ordre de la liste.",
     "cloud-sync": "La copie inclut les contacts. La restauration fusionne contacts et historique avec les données locales. Fermez d’abord le clone.",
     "pro-devices": "Free accepte trois lignes SIP. Pro ajoute des lignes, le clonage et la synchronisation. La session reste ouverte à l’expiration de Pro.",
@@ -366,7 +366,7 @@
     "login": "Inicio de sesión",
     "active": "Última actividad",
     "example": "Ejemplo",
-    "accounts": "Elige Desconectar en la línea activa. Se conserva el perfil. Haz clic en él o elige Conectar. La conexión vuelve al reiniciar. No se puede desconectar durante una llamada. Las ventanas son independientes.",
+    "accounts": "Haz clic derecho en la cuenta SIP activa y elige Desconectar. La cuenta seguirá en la lista, pero dejará de recibir llamadas. Haz clic en ella o elige Conectar. AltSIP se reconecta al reiniciarse. No puedes desconectarla durante una llamada. Cada ventana funciona de forma independiente.",
     "window-clone": "En Windows mantén el atajo y pulsa 1–9 para abrir una de las nueve primeras líneas en orden de lista.",
     "cloud-sync": "La copia incluye contactos. La restauración combina contactos e historial con los datos locales. Cierra antes el clon.",
     "pro-devices": "Free admite tres líneas SIP. Pro añade líneas, clonación y sincronización. La sesión sigue abierta al caducar Pro.",
@@ -390,7 +390,7 @@
     "login": "Accesso",
     "active": "Ultima attività",
     "example": "Esempio",
-    "accounts": "Scegli Disconnetti sulla linea attiva. Il profilo resta salvato. Fai clic o scegli Connetti. Al riavvio la connessione è automatica. Durante le chiamate il comando è bloccato. Le finestre sono indipendenti.",
+    "accounts": "Fai clic con il pulsante destro sull’account SIP attivo e scegli Disconnetti. Rimane in elenco ma non riceve chiamate. Fai clic sull’account o scegli Connetti. AltSIP si riconnette al riavvio. Non puoi disconnetterti durante una chiamata. Ogni finestra è indipendente.",
     "window-clone": "In Windows tieni premuta la scorciatoia e premi 1–9 per aprire una delle prime nove linee in ordine di elenco.",
     "cloud-sync": "La copia include i contatti. Il ripristino unisce contatti e cronologia ai dati locali. Chiudi prima il clone.",
     "pro-devices": "Free consente tre linee SIP. Pro aggiunge linee, clonazione e sincronizzazione. La sessione resta aperta alla scadenza.",
@@ -414,7 +414,7 @@
     "login": "Início de sessão",
     "active": "Última atividade",
     "example": "Exemplo",
-    "accounts": "Selecione Desligar na linha ativa. O perfil fica guardado. Clique nele ou escolha Ligar. A ligação volta ao reiniciar. A ação fica bloqueada durante chamadas e vale apenas para esta janela.",
+    "accounts": "Clique com o botão direito na conta SIP ativa e selecione Desligar. A conta fica na lista mas deixa de receber chamadas. Clique nela ou selecione Ligar. A ligação é restabelecida ao reiniciar o AltSIP. Não pode desligar a conta durante uma chamada. Cada janela é independente.",
     "window-clone": "No Windows mantenha o atalho e prima 1–9 para abrir uma das primeiras nove linhas por ordem da lista.",
     "cloud-sync": "A cópia inclui contactos. O restauro combina contactos e histórico com dados locais. Feche primeiro o clone.",
     "pro-devices": "Free permite três linhas SIP. Pro acrescenta linhas, clonagem e sincronização. A sessão mantém-se quando Pro expira.",
@@ -438,7 +438,7 @@
     "login": "Logowanie",
     "active": "Ostatnia aktywność",
     "example": "Przykład",
-    "accounts": "Wybierz Rozłącz dla aktywnej linii. Profil pozostaje na liście. Kliknij go lub wybierz Połącz. Po ponownym uruchomieniu linia łączy się automatycznie. Podczas rozmowy opcja jest zablokowana. Okna działają niezależnie.",
+    "accounts": "Kliknij aktywne konto SIP prawym przyciskiem myszy i wybierz „Rozłącz”. Konto pozostanie na liście, ale nie będzie odbierać połączeń. Kliknij je lub wybierz „Połącz”. Po ponownym uruchomieniu AltSIP połączy się automatycznie. Podczas rozmowy nie można rozłączyć konta. Każde okno działa niezależnie.",
     "window-clone": "W Windows przytrzymaj skrót i naciśnij 1–9, aby otworzyć jedną z pierwszych dziewięciu linii w kolejności listy.",
     "cloud-sync": "Kopia zawiera kontakty. Przywracanie scala kontakty i historię z danymi lokalnymi. Najpierw zamknij klon.",
     "pro-devices": "Free obsługuje trzy linie SIP. Pro dodaje linie, klonowanie i synchronizację. Po wygaśnięciu Pro sesja pozostaje aktywna.",
@@ -498,11 +498,15 @@
   const gearIcon='<svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.5 2.2 1.7.8 2-.9 2.7 2.7-.9 2 .8 1.7L23 11v3l-2.2.5-.8 1.7.9 2-2.7 2.7-2-.9-1.7.8L14 23h-4l-.5-2.2-1.7-.8-2 .9-2.7-2.7.9-2-.8-1.7L1 14v-3l2.2-.5.8-1.7-.9-2 2.7-2.7 2 .9 1.7-.8z"/></svg>';
   const topbar=(child=false,target=-1)=>`<div class="sd-topbar"><button type="button" aria-label="${u[7]}">${personIcon}</button><div class="sd-top-right">${!child?`<button type="button" aria-label="${u[2]}" title="${u[2]}"${target>=0?` data-guide-target="${target}"`:''}>${copyIcon}</button><button type="button" aria-label="${m[6]}">${compactIcon}</button>`:''}<button type="button" aria-label="${esc(nativeLabel(locale,'Настройки'))}">${gearIcon}</button></div></div>`;
   const account=(name,number,selected=false,target=-1)=>`<div class="sd-account-card${selected?' sd-selected':''}"${target>=0?` data-guide-target="${target}"`:''}><span class="sd-account-dot" aria-hidden="true"></span><button type="button" class="sd-account-identity"><strong>${esc(name)}</strong><small>${number}</small></button><span class="sd-account-grip" aria-hidden="true">⋮⋮</span><button type="button" aria-label="${u[7]}">⋯</button></div>`;
-  const product=(target=-1)=>`<button type="button" class="ag-clone-product" aria-label="${u[8]}"${target>=0?` data-guide-target="${target}"`:''}><span>◯</span><span>AltSIP</span><span>›</span></button>`;
-  const accounts=(scoped=false,target=-1,empty=false,independent=false)=>`<div class="ag-clone-accounts"><div class="sd-drawer-head">${m[0]}<button type="button" aria-label="${m[0]}">×</button></div>${scoped?'':`<button type="button" class="sd-surface-button sd-add-account">+ ${m[1]}</button>`}<div class="sd-account-list">${empty?`<p class="sd-empty" data-clone-empty>${esc(c.empty)}</p>`:`${scoped||independent?'':account('Studio','12025550142',true)}${account('Office','12025550143',scoped||independent,target)}`}</div>${product()}</div>`;
+  const product=(target=-1)=>`<button type="button" class="ag-clone-product" aria-label="${u[8]}"${target>=0?` data-guide-target="${target}"`:''}>${personIcon}<span>${u[8]}</span><span>›</span></button>`;
+  const accounts=(scoped=false,target=-1,empty=false,independent=false)=>`<div class="ag-clone-accounts"><div class="sd-drawer-head">${m[0]}<button type="button" aria-label="${m[0]}">×</button></div>${scoped?'':`<button type="button" class="sd-surface-button sd-add-account">+ ${m[1]}</button>`}<div class="sd-account-list">${empty?`<p class="sd-empty" data-clone-empty>${esc(c.empty)}</p>`:`${scoped||independent?'':account('Studio','12025550142',true)}${account('Office','12025550143',scoped||independent,target)}`}</div>${empty?'':product()}</div>`;
   let html='';
   if(step<=2)html=`<div class="ag-native-path">${esc(nativeLabel(locale,'Настройки'))} › ${u[0]}</div><div class="ag-clone-settings">${toggle(u[0],step>0,step===0?0:-1)}${step>0?`<div class="ag-clone-subsetting">${toggle(u[1],step>1,step===1?1:-1)}<div class="ag-native-shortcut"><span>${u[2]}</span><button type="button" data-scene-shortcut="0"${step===2?' data-guide-target="2"':''}>${u[4]}</button><button type="button" data-scene-clear="0" aria-label="${u[4]}">×</button></div></div>`:''}</div>`;
-  else if(step===3)html=`<div class="ag-clone-pair ag-clone-first"><div class="sip-demo ag-clone-sample"><small>${u[5]}</small>${topbar(false,3)}${account('Studio','12025550142',true)}</div><div class="sip-demo ag-clone-sample" data-independent-clone><small>${u[6]}</small>${accounts(false,-1,true)}</div></div>`;
+  else if(step===3)html=`<div class="ag-clone-pair ag-clone-first">
+    <div class="sip-demo ag-clone-sample"><small>AltSIP · ${u[5]}</small>${topbar(false,3)}</div>
+    <div class="ag-clone-direction" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div>
+    <div class="sip-demo ag-clone-sample" data-independent-clone><small>AltSIP · ${u[6]}</small>${accounts(false,-1,true)}</div>
+  </div>`;
   else if(step===4)html=`<div class="sip-demo ag-clone-sample">${accounts()}<div class="sd-account-menu"><button type="button">${gearIcon}<span>${m[2]}</span></button><button type="button"><svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>${m[3]}</span></button><button type="button">${esc(instructions[locale]["Подключить"])}</button><button type="button" data-guide-target="4">${u[3]}</button><div class="ag-clone-menu-separator" role="separator"></div><button type="button">${m[4]}</button><button type="button" disabled>${m[5]}</button></div></div>`;
   else if(step===5)html=`<div class="sip-demo ag-clone-sample ag-clone-scope">${accounts(true,5)}</div>`;
   else if(step===6)html=`<div class="ag-clone-pair"><div class="sip-demo ag-clone-sample"><small>${u[5]}</small>${account('Studio','12025550142',true)}${product(6)}</div><div class="sip-demo ag-clone-sample"><small>${u[6]}</small>${account('Office','12025550143',true)}${product()}</div></div>`;
@@ -526,8 +530,7 @@
   let html='';
   switch(id){
    case 'install':{
-    const releases=window.ALTSIP_RELEASES||{};
-    const valid=key=>{const item=releases[key];if(!window.ALTSIP_RELEASES)return "/download/"+key+".html";return item&&item.enabled!==false&&/^https:\/\/github\.com\/AlternixApps\/AltSIP-Releases\/releases\/download\/[^?#\s]+$/.test(item.url)?item.url:null;};
+    const valid=key=>window.ALTSIP_RELEASES?window.AltSIPRoutes.release(key):"/download/"+key+".html";
     const win=valid('windows'),arm=valid('macArm'),intel=valid('macIntel');
     const macLinks=[arm?`<a data-release="macArm" href="${esc(arm)}">Apple Silicon</a>`:'',intel?`<a data-release="macIntel" href="${esc(intel)}">Intel</a>`:''].join('');
     html=`<div class="ag-native-download"><div class="ag-native-download-choices">${win?`<a class="ag-native-button" data-guide-target="0" data-release="windows" href="${esc(win)}">Windows</a>`:'<button type="button" class="ag-native-button" data-guide-target="0" disabled>Windows</button>'}${macLinks?`<details class="ag-native-mac-choice"><summary class="ag-native-button" data-guide-target="1">macOS</summary><div>${macLinks}</div></details>`:'<button type="button" class="ag-native-button" data-guide-target="1" disabled>macOS</button>'}<a class="ag-native-button" data-guide-target="2" href="https://play.google.com/store/apps/details?id=com.alternix.altsip">Android</a></div></div>`;break;

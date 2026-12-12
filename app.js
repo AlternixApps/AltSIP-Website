@@ -58,6 +58,11 @@ function ensureWaveWorker(){
    else if(type==='unsupported')failWaveWorker();
    else if(type==='painted'){
     const state=workerCanvases.get(id);if(!state)return;
+    state.slow=state.pending&&performance.now()-state.postedAt>32?(state.slow||0)+1:0;
+    if(state.slow>=3){
+      const budget=paintBudget.get(state.canvas);
+      if(budget)budget.cached=true;
+    }
     state.inFlight=false;removePreview(state);sendWaveFrame(state);
    }
   };
@@ -65,11 +70,19 @@ function ensureWaveWorker(){
 }
 function sendWaveFrame(state){
  if(!waveWorkerReady||state.inFlight||!state.pending)return;
- const next=state.pending;state.pending=null;state.inFlight=true;
+ const next=state.pending;state.pending=null;state.inFlight=true;state.postedAt=performance.now();
  try{waveWorker.postMessage({type:'render',id:state.canvas.id,...next});}
  catch(_){failWaveWorker();}
 }
+const paintBudget=new WeakMap();
 function renderWave(canvas,options){
+ // Adapt to measured cadence instead of classifying devices by browser name.
+ let budget=paintBudget.get(canvas);
+ if(!budget){budget={at:0,slow:0,cached:false};paintBudget.set(canvas,budget);}
+ const now=performance.now(),gap=now-budget.at;budget.at=now;
+ if(gap>0&&gap<350)budget.slow=Math.max(0,budget.slow+(gap>39?1:-.5));
+ if(budget.slow>=3)budget.cached=true;
+ options.cached=budget.cached;
  if(!waveWorkerReady){mainCanvases.add(canvas);lastWaveOptions.set(canvas,options);window.AltSIPWave.render(canvas,options);return;}
  let state=workerCanvases.get(canvas.id);
  if(!state){
@@ -119,8 +132,7 @@ function renderWave(canvas,options){
  restore();requestAnimationFrame(()=>{restore();root.classList.remove('language-layout');});
  }
  function translate(){root.lang=locale;
- const [summary,notice]=privacyCopy[locale]||privacyCopy.en;
- $("#demo-info summary").textContent=summary;$("#demo-info p").textContent=notice;
+
  document.title=t('title');$('meta[name=description]').content=t('description');$('meta[property="og:title"]').content=t('title');$('meta[property="og:description"]').content=t('description');$$('[data-copy]').forEach(e=>e.textContent=t(e.dataset.copy));$$('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));$$('[data-language]').forEach(e=>{e.setAttribute('aria-pressed',String(e.dataset.language===locale));if(e.dataset.language===locale)$('#language-current').textContent=e.textContent;});home?.setLocale(locale);placeAudio(page);tour?.setLocale(locale);observeHome();guide?.setLocale(locale);demo?.setLocale?.(locale);renderAudio();}
 // Paint the popup outside the header's backdrop root, from the first open frame.
 const languageMenu=$('.language-menu'),languageOptions=$('.language-options'),languageTrigger=$('#language-trigger');
@@ -140,7 +152,7 @@ function loadPack(kind){
  if(window.ALTSIP_AUDIO_GROUPS?.[kind])return Promise.resolve(window.ALTSIP_AUDIO_GROUPS[kind]);
  if(!packPromises[kind])packPromises[kind]=new Promise((resolve,reject)=>{
   const script=document.createElement('script');
-  script.src=window.AltSIPRoutes.asset('owner-audio-'+kind+'.js?v='+encodeURIComponent($('meta[name=altsip-audio-revision]')?.content||'78'));
+  window.AltSIPRoutes.script(script,'owner-audio-'+kind+'.js?v='+encodeURIComponent($('meta[name=altsip-audio-revision]')?.content||'78'));
   script.onload=()=>{const pack=window.ALTSIP_AUDIO_GROUPS?.[kind];if(pack)resolve(pack);else{delete packPromises[kind];script.remove();reject(Error('Missing audio group'));}};
   script.onerror=()=>{script.remove();delete packPromises[kind];reject(Error('Audio load failed'));};document.head.append(script);
  });return packPromises[kind];
@@ -193,7 +205,7 @@ let waveDrawPending=false;
 function queueWaveDraw(){if(waveDrawPending)return;waveDrawPending=true;requestAnimationFrame(()=>setTimeout(()=>{waveDrawPending=false;if(!needsFrames())draw();},0));}
 function morphing(kind='noise'){const target=kind==='echo'?Number(audio.echoProcessed):modeNames.indexOf(audio.noiseMode);return(kind==='echo'?echoWeights:weights).some((v,i)=>v!==(i===target?1:0));}
 function needsFrames(){if(document.hidden)return false;return page!=='guide'&&((audio.playing&&visible[audio.kind])||(visible.noise&&morphing())||(visible.echo&&morphing('echo')));}
-function tick(now){frame=0;if(now-lastFrame>=(innerWidth<=800?40:32)){const dt=Math.max(0,now-lastFrame);lastFrame=now;const blend=1-Math.exp(-dt/212),target=modeNames.indexOf(audio.noiseMode);for(let i=0;i<weights.length;i++){const to=i===target?1:0,v=weights[i];weights[i]=reduced.matches||Math.abs(v-to)<.004?to:v+(to-v)*blend;}for(let i=0;i<echoWeights.length;i++){const to=i===Number(audio.echoProcessed)?1:0,v=echoWeights[i];echoWeights[i]=reduced.matches||Math.abs(v-to)<.004?to:v+(to-v)*blend;}draw(true);}if(needsFrames())frame=requestAnimationFrame(tick);else lastFrame=0;}
+function tick(now){frame=0;if(now-lastFrame>=15){const dt=Math.max(0,now-lastFrame);lastFrame=now;const blend=1-Math.exp(-dt/108),target=modeNames.indexOf(audio.noiseMode);for(let i=0;i<weights.length;i++){const to=i===target?1:0,v=weights[i];weights[i]=reduced.matches||Math.abs(v-to)<.004?to:v+(to-v)*blend;}for(let i=0;i<echoWeights.length;i++){const to=i===Number(audio.echoProcessed)?1:0,v=echoWeights[i];echoWeights[i]=reduced.matches||Math.abs(v-to)<.004?to:v+(to-v)*blend;}draw(true);}if(needsFrames())frame=requestAnimationFrame(tick);else lastFrame=0;}
 function renderAudio(){if(!audio||controlInput)return;
  const listState=JSON.stringify({side:audio.solo,playing:audio.playing&&audio.kind==='record'});
  if(listState!==lastRecordingState){lastRecordingState=listState;document.dispatchEvent(new CustomEvent('sip-demo-recording-state',{detail:JSON.parse(listState)}));}
@@ -232,7 +244,11 @@ $('[data-open-download]').addEventListener('click',()=>downloadDialog.showModal(
 $('[data-close-download]').addEventListener('click',()=>downloadDialog.close());
 downloadDialog.addEventListener('click',event=>{if(event.target!==downloadDialog)return;const r=downloadDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)downloadDialog.close();});
 document.addEventListener('click',e=>{for(const m of $$('details.mac-choice'))if(m.open&&!m.contains(e.target))m.open=false;},true);document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of $$('details.mac-choice'))if(m.open){m.open=false;m.querySelector('summary').focus({preventScroll:true});}});
-$$('[data-release]').forEach(a=>{const r=window.ALTSIP_RELEASES?.[a.dataset.release];if(!r)return;try{const u=new URL(r.url);if(u.protocol==='https:'&&u.origin==='https://github.com'&&u.pathname.startsWith('/AlternixApps/AltSIP-Releases/releases/download/')&&!u.search&&!u.hash&&!u.username&&!u.password)a.href=u.href;}catch(_){}});
+$$('[data-release]').forEach(a=>{
+ const key=a.dataset.release,href=window.AltSIPRoutes.release(key);
+ if(href)a.href=href;
+ else if(window.ALTSIP_RELEASES){a.removeAttribute('href');a.setAttribute('aria-disabled','true');}
+});
 const stage=$('#demo-stage'),host=$('#sip-demo'),position=$('.demo-position');
 const demo=window.AltSIPDemo.mount(host,{compactLayout:innerWidth<=800,tourStartNumber:'12025550142',accountNames:['Office','Support','Personal'],accountNumbers:['120142','440128','610148']});
 demo.setNumberPreview('12025550142');
@@ -265,44 +281,6 @@ new ResizeObserver(entries=>{const box=entries[0]?.contentRect;if(!box||box.widt
 sizeDemo();
 root.dataset.theme='light';
 demo.setTheme('light');
-const privacyCopy={
- "ru": [
-  "Помощь и конфиденциальность",
-  "Макеты работают в браузере. Не вводите настоящие пароли. Сайт запоминает язык. Звук готовится заранее и играет только по нажатию. Микрофон не используется."
- ],
- "en": [
-  "Help and privacy",
-  "Demos run in your browser. Do not enter real passwords. The site remembers your language. Audio is prepared in advance and plays only on request. No microphone is used."
- ],
- "uk": [
-  "Допомога та приватність",
-  "Демонстрації працюють у браузері. Не вводьте справжні паролі. Сайт пам’ятає мову. Аудіо готується заздалегідь і відтворюється лише після натискання. Мікрофон не використовується."
- ],
- "de": [
-  "Hilfe und Datenschutz",
-  "Die Demo läuft im Browser. Keine echten Passwörter eingeben. Die Sprache wird gespeichert. Audio wird vorab geladen und erst auf Klick abgespielt. Das Mikrofon bleibt aus."
- ],
- "fr": [
-  "Aide et confidentialité",
-  "La démo fonctionne dans le navigateur. Ne saisissez pas de vrais mots de passe. La langue est mémorisée. Les extraits sont préchargés et lus à la demande, sans microphone."
- ],
- "es": [
-  "Ayuda y privacidad",
-  "La demostración funciona en el navegador. No introduzcas contraseñas reales. Se recuerda el idioma. El audio se precarga y solo se reproduce al pulsar, sin usar el micrófono."
- ],
- "it": [
-  "Guida e privacy",
-  "La demo funziona nel browser. Non inserire password reali. Il sito ricorda la lingua. Gli esempi audio vengono precaricati e riprodotti solo su richiesta, senza microfono."
- ],
- "pt": [
-  "Ajuda e privacidade",
-  "A demonstração funciona no navegador. Não introduza senhas reais. O idioma fica guardado. O áudio é pré-carregado e só toca ao clicar, sem usar o microfone."
- ],
- "pl": [
-  "Pomoc i prywatność",
-  "Demo działa w przeglądarce. Nie wpisuj prawdziwych haseł. Witryna pamięta język. Dźwięk jest wczytywany wcześniej i odtwarzany po kliknięciu, bez użycia mikrofonu."
- ]
-};
 function syncMotion(){
  const on=page==='home';
  home?.setActive?.(on);
@@ -316,7 +294,7 @@ function loadGuide(){
  return names.reduce((chain,name)=>chain.then(()=>{
   if(!modules.has(name))modules.set(name,new Promise((resolve,reject)=>{
    const script=document.createElement('script');
-   script.src=window.AltSIPRoutes.asset(name);
+   window.AltSIPRoutes.script(script,name);
    script.onload=resolve;
    script.onerror=()=>{modules.delete(name);script.remove();reject(Error(name))};
    document.head.append(script);

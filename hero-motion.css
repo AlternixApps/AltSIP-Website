@@ -76,3 +76,9 @@ html:not(.hero-ready) #demo-stage #sip-demo{visibility:hidden}
 #demo-stage .demo-turn:has([data-presentation=playing]){will-change:transform}
 #demo-stage .demo-turn.is-turning .demo-front{box-shadow:0 14px 36px #243e541c}
 #demo-stage .demo-depth>i:nth-child(even),.hp-compact-depth>i:nth-child(even){display:none}
+
+@media(prefers-reduced-motion:no-preference){
+ #demo-stage .demo-turn.is-turning :is(.demo-front,.demo-back){
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+ }
+}

@@ -306,17 +306,33 @@
       if(items.length)navGroups.push({group,items});
     }
     const tips=()=>window.AltSIPGuideCurrent?.notes?.(locale)||{};
+    function nextTopic(){
+      if(!$('.ag-search')?.value?.trim())return topics[(topics.indexOf(selected)+1)%topics.length].id;
+      const hits=[...host.querySelectorAll('.ag-topics button:not([hidden])')].map(b=>b.dataset.topic);
+      return hits[(hits.indexOf(selected.id)+1)%hits.length];
+    }
+    function updateNext(){
+      const button=$('.ag-next');
+      if(button){const id=nextTopic();button.hidden=!id||id===selected.id;}
+    }
     function filterTopics(value){
-      const query=value.trim().toLocaleLowerCase();
+      const normalize=text=>text.normalize('NFC').toLocaleLowerCase(locale).replaceAll('ё','е').trim();
+      const query=normalize(value);
+      const buttons=[...host.querySelectorAll('.ag-topics [data-topic]')];
+      // Prefer topic titles. Only search the instructions when no title matches.
+      const titleHit=buttons.some(b=>normalize(b.textContent).includes(query));
       let found=0;
-      for(const b of host.querySelectorAll('.ag-topics [data-topic]')){
+      for(const b of buttons){
         const topic=topics.find(item=>item.id===b.dataset.topic);
-        const haystack=[...topicText(topic),tips()[topic.id],...(topic.scene?window.AltSIPGuideCurrent.steps(locale,topic.id).flat():topic.steps.flat().map(n))];
-        b.hidden=!!query&&!haystack.join(' ').toLocaleLowerCase().includes(query);
+        const text=titleHit?b.textContent:[...topicText(topic),tips()[topic.id],...(topic.scene?window.AltSIPGuideCurrent.steps(locale,topic.id).flat():topic.steps.flat().map(n))].join(' ');
+        b.hidden=!!query&&!normalize(text).includes(query);
         if(!b.hidden)found++;
       }
+      const nav=$('.ag-topics');
+      nav.scrollTop=0;nav.scrollLeft=0;
       const empty=$('.ag-empty');
       if(empty)empty.hidden=found>0;
+      updateNext();
     }
     function renderNav(){ $('.ag-heading').innerHTML=`<h1>${esc(c('title'))}</h1><input type="search" class="ag-search" aria-label="${esc(tips().search)}" placeholder="${esc(tips().search)}">`;
       $('.ag-topics').setAttribute('aria-label',c('topics'));
@@ -327,7 +343,6 @@
         const hits=[...host.querySelectorAll('.ag-topics button:not([hidden])')];
         const name=b=>b.textContent.trim().toLocaleLowerCase();
         const best=hits.find(b=>name(b)===query)||hits.find(b=>name(b).startsWith(query))||hits[0];
-        if(best?.dataset.topic===selected.id){e.target.value='';filterTopics('');}
         best?.click();
       });
       $('.ag-topics').innerHTML=navGroups.map(({group,items})=>`<div class="ag-topic-group" role="group" aria-label="${esc(c(group)||n('Appearance'))}">${items.map(t=>`<button type="button" data-topic="${t.id}" aria-current="${t===selected?'true':'false'}"><span>${esc(topicText(t)[0])}</span></button>`).join('')}</div>`).join('');
@@ -344,8 +359,8 @@
       const [title,...currentSteps]=topicText(selected);
       const currentMarkup=!selected.scene&&currentSteps.length?`<ol class="ag-current-steps">${currentSteps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`:'';
       const guideSteps=selected.scene?window.AltSIPGuideCurrent.steps(locale,selected.id):selected.steps.filter(([,help])=>help).map(([label,help])=>[n(label),n(help)]);
-      article.innerHTML=`<div class="ag-article-inner"><h2>${esc(title)}</h2>${currentMarkup}${showLead&&lead?`<p class="ag-lead">${esc(lead)}</p>`:''}${tips()[selected.id]?`<p class="ag-note">${esc(tips()[selected.id])}</p>`:''}${guideSteps.length?`<dl class="ag-fields">${guideSteps.map(([label,help],i)=>`<div class="ag-step${(selected.id==='advanced'?[4,6,10,12,13,14,16,17,22]:selected.id==='record'?[5,7,8]:[]).includes(i)?' ag-step-group-start':''}" data-step="${i}" role="button" tabindex="0" aria-current="${i===stepIndex}"><dt>${esc(label)}</dt>${help?`<dd>${esc(help)}${selected.id==='pro-devices'&&i===7?' '+esc(tips().device):''}</dd>`:''}</div>`).join('')}</dl>`:''}${selected.after?`<p class="ag-after">${esc(c(selected.after))}</p>`:''}<button type="button" class="ag-next" data-next>${esc(c('next'))} <span aria-hidden="true">→</span></button></div>`;
-      $('.ag-article-inner').classList.add('ag-arrive');
+      article.innerHTML=`<div class="ag-article-inner"><h2>${esc(title)}</h2>${currentMarkup}${showLead&&lead?`<p class="ag-lead">${esc(lead)}</p>`:''}${selected.id!=='window-clone'&&tips()[selected.id]?`<p class="ag-note">${esc(tips()[selected.id])}</p>`:''}${guideSteps.length?`<dl class="ag-fields">${guideSteps.map(([label,help],i)=>`<div class="ag-step${(selected.id==='advanced'?[4,6,10,12,13,14,16,17,22]:selected.id==='record'?[5,7,8]:[]).includes(i)?' ag-step-group-start':''}" data-step="${i}" role="button" tabindex="0" aria-current="${i===stepIndex}"><dt>${esc(label)}</dt>${help?`<dd>${esc(help)}${selected.id==='window-clone'&&i===2?' '+esc(tips()['window-clone']):''}${selected.id==='pro-devices'&&i===7?' '+esc(tips().device):''}</dd>`:''}</div>`).join('')}</dl>`:''}${selected.after?`<p class="ag-after">${esc(c(selected.after))}</p>`:''}<button type="button" class="ag-next" data-next>${esc(c('next'))} <span aria-hidden="true">→</span></button></div>`;
+      $('.ag-article-inner').classList.add('ag-arrive');updateNext();
       // Keep natural height: a clipped height tween cuts off text and the
       // selected-step accent during rapid navigation.
     }
@@ -494,12 +509,10 @@
     function select(id,navigate=true){
       const next=topics.find(t=>t.id===id);if(!next||next===selected)return;
        selected=next;stepIndex=0;
-      const search=$('.ag-search');
-      if(search?.value){search.value='';filterTopics('');}
       if(navigate&&window.history)window.history.pushState({view:'guide'},'',location.pathname+location.search+'#'+id);
       requestAnimationFrame(()=>{
         const nav=$('.ag-topics'),active=nav.querySelector?.('[aria-current=true]');
-        if(active){
+        if(active&&!active.hidden){
           if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=active.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-active.offsetWidth)/2;
           if(nav.scrollHeight>nav.clientHeight)nav.scrollTop+=active.getBoundingClientRect().top-nav.getBoundingClientRect().top-nav.clientHeight/2;
         }
@@ -538,14 +551,14 @@
         return;
       }
       if(button.hasAttribute('data-scene-wallet')){exampleWallet=Number(button.dataset.sceneWallet);const scene=button.closest('.ag-current-scene');if(scene)applyPaymentExample(scene);return;}
-      if(button.hasAttribute('data-next'))select(topics[(topics.indexOf(selected)+1)%topics.length].id);else select(button.dataset.topic);
+      if(button.hasAttribute('data-next'))select(nextTopic());else select(button.dataset.topic);
     });
     host.addEventListener('change',e=>{const condition=e.target.closest?.('[data-scene-condition]');if(condition){const wait=condition.closest('.ag-current-scene')?.querySelector('[data-forward-wait]');if(wait)wait.hidden=condition.dataset.sceneCondition!=='2';}});
     host.addEventListener('keydown',e=>{const chord=e.target.closest?.('[data-scene-shortcut][data-capturing]');if(chord){e.preventDefault();if(e.key==='Escape')chord.textContent=chord.dataset.previous;else if(!['Shift','Control','Alt','Meta'].includes(e.key))chord.textContent=[e.ctrlKey?'Ctrl':null,e.altKey?'Alt':null,e.shiftKey?'Shift':null,e.metaKey?'Meta':null,e.key.length===1?e.key.toUpperCase():e.key].filter(Boolean).join('+');else return;delete chord.dataset.capturing;return;}const step=e.target.closest?.('[role="button"][data-step]');if(step&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activateStep(Number(step.dataset.step));}});
     $('.ag-demo-slot').addEventListener('sip-demo-resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{fit();highlightStep();})});
     renderNav();renderArticle();
     const nav=$('.ag-topics'),active=nav.querySelector?.('[aria-current=true]');
-    if(active){
+    if(active&&!active.hidden){
       if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2;
       if(nav.scrollHeight>nav.clientHeight)nav.scrollTop=active.offsetTop-nav.clientHeight/2;
     }
