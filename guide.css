@@ -268,3 +268,6 @@
  .ag-layout .ag-article{padding-top:20px}
  .ag-topic-group button{max-width:80vw;white-space:normal}
 }
+
+html[data-view=guide] .page-tabs{--page-index:1}
+#guide:empty{min-height:100vh}

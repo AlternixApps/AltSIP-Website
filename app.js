@@ -118,7 +118,7 @@ function renderWave(canvas,options){
  const restore=()=>{const next=key?.id?document.getElementById(key.id):key?.scene?view.querySelector('[data-hp-scene="'+key.scene+'"]'):key?.article?view.querySelector('.ag-article'):null;window.scrollTo({top:y<2?0:next?scrollY+next.getBoundingClientRect().top-offset:y,behavior:'instant'});};
  restore();requestAnimationFrame(()=>{restore();root.classList.remove('language-layout');});
  }
- function translate(){root.lang=locale;labelMotion();
+ function translate(){root.lang=locale;
  const [summary,notice]=privacyCopy[locale]||privacyCopy.en;
  $("#demo-info summary").textContent=summary;$("#demo-info p").textContent=notice;
  document.title=t('title');$('meta[name=description]').content=t('description');$('meta[property="og:title"]').content=t('title');$('meta[property="og:description"]').content=t('description');$$('[data-copy]').forEach(e=>e.textContent=t(e.dataset.copy));$$('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));$$('[data-language]').forEach(e=>{e.setAttribute('aria-pressed',String(e.dataset.language===locale));if(e.dataset.language===locale)$('#language-current').textContent=e.textContent;});home?.setLocale(locale);placeAudio(page);tour?.setLocale(locale);observeHome();guide?.setLocale(locale);demo?.setLocale?.(locale);renderAudio();}
@@ -145,7 +145,37 @@ function loadPack(kind){
   script.onerror=()=>{script.remove();delete packPromises[kind];reject(Error('Audio load failed'));};document.head.append(script);
  });return packPromises[kind];
 }
-// Scrolling draws waveforms. Only an explicit action downloads audio.
+// Start with the closest example. Do not compete with initial rendering or metered connections.
+function anticipateAudio(){
+ const connection=navigator.connection;
+ const allowed=()=>page==='home'&&!document.hidden&&!connection?.saveData&&!/2g/.test(connection?.effectiveType||'');
+ const near=new Set();
+ let current=null;
+ function warm(kind){
+  if(!allowed()||audio.ready[kind])return;
+  Promise.resolve().then(()=>audio.prepare(kind)).catch(()=>{}); // A click can retry a failed request.
+ }
+ function next(){
+  if(current||!allowed())return;
+  const item=[...near].find(el=>!audio.ready[el.dataset.sample]&&!packPromises[el.dataset.sample]);
+  if(!item)return;
+  current=item;
+  const kind=item.dataset.sample;
+  Promise.resolve().then(()=>audio.prepare(kind)).catch(()=>near.delete(item)).finally(()=>{current=null;next()});
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.isIntersecting?near.add(entry.target):near.delete(entry.target);
+  next();
+ },{rootMargin:'350px 0px 1650px'});
+ for(const kind of ['noise','echo','record']){
+  const sample=$('#'+(kind==='noise'?'sound':kind)+'-player');
+  sample.dataset.sample=kind;
+  observer.observe(sample);
+  for(const event of ['pointerenter','focusin'])sample.addEventListener(event,()=>warm(kind));
+ }
+ document.addEventListener('visibilitychange',next);
+ connection?.addEventListener?.('change',next);
+}
 const playerInView=kind=>{
  const rect=$('#'+(kind==='noise'?'sound':kind)+'-player').getBoundingClientRect();
  return page==='home'&&!document.hidden&&rect.bottom>0&&rect.top<innerHeight;
@@ -238,65 +268,50 @@ demo.setTheme('light');
 const privacyCopy={
  "ru": [
   "Помощь и конфиденциальность",
-  "Макеты работают в браузере. Не вводите настоящие пароли. Сайт запоминает язык. Примеры звука загружаются по нажатию, микрофон не используется."
+  "Макеты работают в браузере. Не вводите настоящие пароли. Сайт запоминает язык. Звук готовится заранее и играет только по нажатию. Микрофон не используется."
  ],
  "en": [
   "Help and privacy",
-  "Demos run in your browser. Do not enter real passwords. The site remembers your language. Audio samples load on demand without using your microphone."
+  "Demos run in your browser. Do not enter real passwords. The site remembers your language. Audio is prepared in advance and plays only on request. No microphone is used."
  ],
  "uk": [
   "Допомога та приватність",
-  "Демонстрації працюють у браузері. Не вводьте справжні паролі. Сайт пам’ятає мову. Звук завантажується на запит без мікрофона."
+  "Демонстрації працюють у браузері. Не вводьте справжні паролі. Сайт пам’ятає мову. Аудіо готується заздалегідь і відтворюється лише після натискання. Мікрофон не використовується."
  ],
  "de": [
   "Hilfe und Datenschutz",
-  "Die Demo läuft im Browser. Keine echten Passwörter eingeben. Die Sprache wird gespeichert. Tonbeispiele laden auf Abruf ohne Mikrofon."
+  "Die Demo läuft im Browser. Keine echten Passwörter eingeben. Die Sprache wird gespeichert. Audio wird vorab geladen und erst auf Klick abgespielt. Das Mikrofon bleibt aus."
  ],
  "fr": [
   "Aide et confidentialité",
-  "La démo fonctionne dans le navigateur. Ne saisissez pas de vrais mots de passe. La langue est mémorisée. Les extraits se chargent à la demande, sans microphone."
+  "La démo fonctionne dans le navigateur. Ne saisissez pas de vrais mots de passe. La langue est mémorisée. Les extraits sont préchargés et lus à la demande, sans microphone."
  ],
  "es": [
   "Ayuda y privacidad",
-  "La demostración funciona en el navegador. No introduzcas contraseñas reales. Se recuerda el idioma. El audio se carga a petición sin micrófono."
+  "La demostración funciona en el navegador. No introduzcas contraseñas reales. Se recuerda el idioma. El audio se precarga y solo se reproduce al pulsar, sin usar el micrófono."
  ],
  "it": [
   "Guida e privacy",
-  "La demo funziona nel browser. Non inserire password reali. Il sito ricorda la lingua. I campioni audio si caricano su richiesta senza microfono."
+  "La demo funziona nel browser. Non inserire password reali. Il sito ricorda la lingua. Gli esempi audio vengono precaricati e riprodotti solo su richiesta, senza microfono."
  ],
  "pt": [
   "Ajuda e privacidade",
-  "A demonstração funciona no navegador. Não introduza senhas reais. O idioma fica guardado. As amostras de áudio são carregadas a pedido sem microfone."
+  "A demonstração funciona no navegador. Não introduza senhas reais. O idioma fica guardado. O áudio é pré-carregado e só toca ao clicar, sem usar o microfone."
  ],
  "pl": [
   "Pomoc i prywatność",
-  "Demo działa w przeglądarce. Nie wpisuj prawdziwych haseł. Witryna pamięta język. Dźwięk jest pobierany na żądanie bez mikrofonu."
+  "Demo działa w przeglądarce. Nie wpisuj prawdziwych haseł. Witryna pamięta język. Dźwięk jest wczytywany wcześniej i odtwarzany po kliknięciu, bez użycia mikrofonu."
  ]
 };
-const motionButton=$('#motion-toggle');
-const motionLabels={
- ru:['Приостановить показ','Продолжить показ'],en:['Pause demo','Resume demo'],uk:['Призупинити показ','Продовжити показ'],
- fr:['Mettre en pause','Reprendre la démo'],es:['Pausar demo','Reanudar demo'],de:['Demo pausieren','Demo fortsetzen'],
- it:['Pausa demo','Riprendi demo'],pt:['Pausar demonstração','Retomar demonstração'],pl:['Wstrzymaj pokaz','Wznów pokaz']
-};
-let paused=false;
-function labelMotion(){
- motionButton.hidden=reduced.matches;
- motionButton.textContent=(motionLabels[locale]||motionLabels.en)[+paused];
- motionButton.dataset.paused=String(paused);
-}
 function syncMotion(){
- const on=page==='home'&&!paused;
+ const on=page==='home';
  home?.setActive?.(on);
  tour?.setActive?.(on&&tourActivated);
- labelMotion();
 }
-motionButton.addEventListener('click',()=>{paused=!paused;syncMotion()});
-reduced.addEventListener('change',()=>{paused=false;syncMotion()});
-
 // One request per dependency, in order. A failed load can be retried.
 const modules=new Map();
 function loadGuide(){
+ if(window.AltSIPGuideCurrent&&window.AltSIPGuide)return Promise.resolve();
  const names=$('meta[name="guide-scripts"]').content.split(' ');
  return names.reduce((chain,name)=>chain.then(()=>{
   if(!modules.has(name))modules.set(name,new Promise((resolve,reject)=>{
@@ -320,7 +335,7 @@ function openGuide(){
  loadGuide().then(()=>{
   container.removeAttribute('aria-busy');
   if(page!=='guide'||guide)return;
-  guide=window.AltSIPGuide.mount(container,{lang:locale});
+  guide=window.AltSIPGuide.mount(container,{lang:locale,initialTopic:location.hash.slice(1)});
   guide.select(location.hash.slice(1)||'install',false);
  }).catch(()=>{
   container.removeAttribute('aria-busy');
@@ -343,7 +358,7 @@ function setPage(next,{history=true,restore=true}={}){
  $('.page-tabs').style.setProperty('--page-index',pages.indexOf(page));
 
  guide?.setTheme?.('light');
- const target=$('#'+page+'-view');target.classList.remove('page-enter');requestAnimationFrame(()=>target.classList.add('page-enter'));
+ const target=$('#'+page+'-view');target.classList.remove('page-enter');if(history)requestAnimationFrame(()=>target.classList.add('page-enter'));
  window.scrollTo({top:restore?pageScroll[page]:0,behavior:'instant'});
  if(history)window.history.pushState({view:page},'',siteRoutes.path(page,location.search)+(page==='guide'&&guide?.topic()?'#'+guide.topic():''));
  if(page==='guide')openGuide();
@@ -382,5 +397,5 @@ else if(typeof PerformanceObserver==='function'&&PerformanceObserver.supportedEn
  try{tourPaintObserver=new PerformanceObserver(list=>{if(list.getEntries().some(entry=>entry.name==='first-contentful-paint'))queueTour();});tourPaintObserver.observe({type:'paint',buffered:true});}
  catch(_){queueTour();}
 }else queueTour();
-window.addEventListener('load',()=>{ensureWaveWorker();draw();},{once:true});
+window.addEventListener('load',()=>{ensureWaveWorker();draw();anticipateAudio();},{once:true});
 })();

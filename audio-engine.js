@@ -17,17 +17,28 @@ class AltSIPAudio {
   }
   return bytes.buffer;
  }
+ // Decode upcoming examples silently. Only a click creates a playback context.
+ prepare(kind){
+  if(this.ready[kind])return this.ready[kind];
+  const Offline=scope.OfflineAudioContext||scope.webkitOfflineAudioContext;
+  if(!Offline)return this.loadPack(kind);
+  this.decoder??=new Offline(1,1,48000);
+  return this.decode(kind,this.decoder);
+ }
  async ensure(kind){
   if(!this.ctx)this.ctx=this.contextFactory();
-  const resume=this.ctx.resume();
+  await Promise.all([this.ctx.resume(),this.decode(kind,this.ctx)]);
+  return this.buffers;
+ }
+ decode(kind,decoder){
   if(!this.ready[kind])this.ready[kind]=this.loadPack(kind).then(async pack=>{
    if(!pack)throw Error('Missing audio pack');
    await Promise.all(this.names(kind).map(async name=>{
     if(!pack[name])throw Error('Missing audio: '+name);
-    this.buffers[name]=await this.ctx.decodeAudioData(await this.unpack(pack[name]));
+    this.buffers[name]=await decoder.decodeAudioData(await this.unpack(pack[name]));
    }));return this.buffers;
   }).catch(e=>{delete this.ready[kind];throw e;});
-  await Promise.all([resume,this.ready[kind]]);return this.buffers;
+  return this.ready[kind];
  }
  names(kind=this.kind){return kind==='record'?['recording-a','recording-b']:kind==='echo'?['echo-original','echo-processed']:['conversation-original','conversation-light','conversation-processed'];}
  duration(kind=this.kind){return this.buffers[this.names(kind)[0]]?.duration||this.fallbackDurations[kind];}
