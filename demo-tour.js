@@ -11,7 +11,7 @@
  }
  // Keep filters off the preserve-3d ancestor: they flatten its extrusion.
  const TURN_DURATION=1120;
- // Keep the content swap behind the shell in one continuous revolution.
+ // At 520 ms the second revolution faces away (about 539 degrees).
  const turnFrames=[
   {transform:'rotateY(0deg)',offset:0,easing:'ease-in'},
   {transform:'rotateY(45deg)',offset:.1,easing:'linear'},
@@ -51,9 +51,9 @@
   const dial=(at,number)=>[step(at,'number',''),...[...number].map((n,i)=>step(at+90*(i+1),'digit',n))];
   const steps=[
    step(0,'reset','light'),step(0,'number','12025550142'),step(120,'call'),step(900,'record',true),step(5900,'end'),
-   step(6700,'turn'),step(7240,'rail',false),step(7420,'accounts',true),step(9000,'account',1),step(9600,'accounts',false),
+   step(6700,'turn'),step(7200,'rail',false),step(7220,'accounts',true),step(9000,'account',1),step(9600,'accounts',false),
    ...dial(10000,'442079460128'),step(11300,'ringing'),step(13700,'unanswered'),
-   step(14400,'turn'),step(14940,'rail',true),step(15120,'settings','Noise suppression'),step(16500,'noise',true),step(17400,'noise-mode','high'),
+   step(14400,'turn'),step(14900,'rail',true),step(14920,'settings','Noise suppression'),step(16500,'noise',true),step(17400,'noise-mode','high'),
    step(18600,'settings','Call recording'),step(19500,'automatic-recording',true),
    step(20800,'turn'),step(21000,'settings',null),step(21020,'compact',true),step(21920,'morph-end'),
    ...dial(22800,'12025550143'),step(24000,'call'),step(29500,'end'),
