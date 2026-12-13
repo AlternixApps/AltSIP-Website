@@ -196,3 +196,8 @@ body:before{display:none}
 .download-button svg{flex:none;fill:currentColor;stroke:none}
 
 html.language-layout,html.language-layout *{overflow-anchor:none!important}
+.download-dialog .reserve-choice{margin:22px 0 0;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}
+.download-dialog .reserve-choice a{display:block;color:var(--ink);text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
+.download-dialog .reserve-choice a:hover{color:var(--green)}
+.download-dialog:has(.mac-choice[open]) .reserve-choice{margin-top:76px}
+@media(max-height:390px){.download-dialog{max-height:calc(100dvh - 20px);overflow:auto}}

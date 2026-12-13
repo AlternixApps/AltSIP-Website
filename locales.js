@@ -72,7 +72,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Für Anrufe benötigen Sie ein Konto bei einem SIP-Anbieter oder einer Telefonanlage",
     "androidSoon": "Demnächst",
     "footerNavigation": "Navigation im Fußbereich",
-    "footerProduct": "Anwendung"
+    "footerProduct": "Anwendung",
+    "reservePrompt": "Der Download funktioniert nicht?",
+    "reserveLink": "Alternative Downloadseite öffnen"
   },
   "en": {
     "close": "Close",
@@ -147,7 +149,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Calls require an account from a SIP provider or office PBX",
     "androidSoon": "Coming soon",
     "footerNavigation": "Footer navigation",
-    "footerProduct": "Application"
+    "footerProduct": "Application",
+    "reservePrompt": "Having trouble downloading?",
+    "reserveLink": "Use the backup download"
   },
   "es": {
     "close": "Cerrar",
@@ -222,7 +226,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Para llamar necesitas una cuenta de un proveedor SIP o una centralita",
     "androidSoon": "Próximamente",
     "footerNavigation": "Navegación del pie de página",
-    "footerProduct": "Aplicación"
+    "footerProduct": "Aplicación",
+    "reservePrompt": "¿No funciona la descarga?",
+    "reserveLink": "Usar la descarga alternativa"
   },
   "fr": {
     "close": "Fermer",
@@ -297,7 +303,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Un compte auprès d’un fournisseur SIP ou d’un standard est nécessaire",
     "androidSoon": "Bientôt",
     "footerNavigation": "Navigation de bas de page",
-    "footerProduct": "Application"
+    "footerProduct": "Application",
+    "reservePrompt": "Le téléchargement ne fonctionne pas ?",
+    "reserveLink": "Utiliser le lien de secours"
   },
   "it": {
     "close": "Chiudi",
@@ -372,7 +380,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Per chiamare serve un account di un provider SIP o di un centralino",
     "androidSoon": "In arrivo",
     "footerNavigation": "Navigazione a piè di pagina",
-    "footerProduct": "Applicazione"
+    "footerProduct": "Applicazione",
+    "reservePrompt": "Il download non funziona?",
+    "reserveLink": "Usa il download alternativo"
   },
   "pl": {
     "close": "Zamknij",
@@ -447,7 +457,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Do połączeń potrzebujesz konta u dostawcy SIP lub w centrali firmowej",
     "androidSoon": "Wkrótce",
     "footerNavigation": "Nawigacja w stopce",
-    "footerProduct": "Aplikacja"
+    "footerProduct": "Aplikacja",
+    "reservePrompt": "Pobieranie nie działa?",
+    "reserveLink": "Skorzystaj z zapasowego źródła"
   },
   "pt": {
     "close": "Fechar",
@@ -522,7 +534,9 @@ window.ALTSIP_COPY={
     "heroNeed": "As chamadas exigem uma conta de um fornecedor SIP ou de uma central telefónica",
     "androidSoon": "Em breve",
     "footerNavigation": "Navegação do rodapé",
-    "footerProduct": "Aplicação"
+    "footerProduct": "Aplicação",
+    "reservePrompt": "O download não funciona?",
+    "reserveLink": "Usar o download alternativo"
   },
   "ru": {
     "close": "Закрыть",
@@ -597,7 +611,9 @@ window.ALTSIP_COPY={
     "heroNeed": "Для звонков нужен аккаунт SIP-провайдера или рабочей АТС",
     "androidSoon": "Скоро",
     "footerNavigation": "Навигация в подвале",
-    "footerProduct": "Приложение"
+    "footerProduct": "Приложение",
+    "reservePrompt": "Стандартная загрузка недоступна?",
+    "reserveLink": "Воспользуйтесь резервным способом"
   },
   "uk": {
     "close": "Закрити",
@@ -672,6 +688,8 @@ window.ALTSIP_COPY={
     "heroNeed": "Для дзвінків потрібен акаунт SIP-провайдера або робочої АТС",
     "androidSoon": "Незабаром",
     "footerNavigation": "Навігація внизу сторінки",
-    "footerProduct": "Застосунок"
+    "footerProduct": "Застосунок",
+    "reservePrompt": "Стандартне завантаження недоступне?",
+    "reserveLink": "Скористайтеся резервним способом"
   }
 };
