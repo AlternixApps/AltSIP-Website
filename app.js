@@ -260,6 +260,39 @@ iosStatus.addEventListener('click',event=>{
  const rect=iosStatus.getBoundingClientRect();
  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)iosStatus.close();
 });
+let usageReady=false;
+// Optional anonymous counters for this origin. No account data, cookies,
+// referrer, persistent ID or browser fingerprint is sent to the counter.
+function reportUsage(event){
+ if(!usageReady||location.origin!=='https://altsipapp.com'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return;
+ try{
+  if(['home','guide','reserve'].includes(event)){
+   try{
+    const now=Date.now(),key='altsip.last-page',last=Number(sessionStorage.getItem(key));
+    sessionStorage.setItem(key,String(now));
+    if(!last||now-last>=1800000)event+='-start';
+   }catch(_){/* Without tab storage count only page views. */}
+  }
+  void fetch('/_traffic/'+event,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+    cache:'no-store',redirect:'error',keepalive:true}).catch(()=>{});
+ }catch(_){/* Downloads and navigation do not depend on measurement. */}
+}
+function reportInstaller(event){
+ if(!event.isTrusted||event.defaultPrevented||(event.type==='auxclick'&&event.button!==1))return;
+ const link=event.target.closest?.('a[href]');
+ if(!link)return;
+ const key=link.dataset.release;
+ if(['windows','macIntel','macArm'].includes(key))reportUsage(key);
+ else if(link.classList.contains('android'))reportUsage('android');
+ else if(location.pathname==='/reserve/'&&link.origin===location.origin&&link.hasAttribute('download')){
+  const name=link.pathname.split('/').pop();
+  if(name==='AltSIP-Setup.exe')reportUsage('backup-windows');
+  else if(name.endsWith('-arm64.dmg'))reportUsage('backup-macArm');
+  else if(name.endsWith('-x86_64.dmg'))reportUsage('backup-macIntel');
+ }
+}
+document.addEventListener('click',reportInstaller);
+document.addEventListener('auxclick',reportInstaller);
 const downloadDialog=$('#download-dialog');
 $('[data-open-download]').addEventListener('click',()=>downloadDialog.showModal());
 $('[data-close-download]').addEventListener('click',()=>downloadDialog.close());
@@ -349,7 +382,7 @@ function openGuide(){
 const pages=['home','guide'],pageScroll={home:0,guide:0},siteRoutes=window.AltSIPRoutes.create(window.AltSIPRoutes.assetBase);
 function setPage(next,{history=true,restore=true}={}){
  if(!pages.includes(next)||next===page)return;
- pageScroll[page]=scrollY;audio.pause();page=next;
+ pageScroll[page]=scrollY;audio.pause();page=next;reportUsage(page);
  if(page==='home')ensureWaveWorker();
  root.dataset.view=page;placeAudio(page);syncMotion();demo.setActive(page==='home');
  for(const id of pages)$('#'+id+'-view').hidden=id!==page;
@@ -384,7 +417,7 @@ host.inert=true;host.setAttribute('aria-hidden','true');
 let backTopHidden;
 function scrollMotion(){const hidden=scrollY<300;if(hidden===backTopHidden)return;backTopHidden=hidden;const backTop=$('.back-top');backTop.dataset.hidden=String(hidden);backTop.tabIndex=hidden?-1:0;}
 window.addEventListener('scroll',scrollMotion,{passive:true});scrollMotion();
-home=window.AltSIPHome?.mount($('#home-overview'),{lang:locale,onMount:placeAudio,onViewport:renderAudio});home?.setTheme?.('light');tour=window.AltSIPTour?.mount(host,{demo,turnElement:$('.demo-turn')});tour?.setLocale(locale);root.dataset.view=page;root.classList.add('js');translate();routeHash();syncMotion();demo.setActive(page==='home');
+home=window.AltSIPHome?.mount($('#home-overview'),{lang:locale,onMount:placeAudio,onViewport:renderAudio});home?.setTheme?.('light');tour=window.AltSIPTour?.mount(host,{demo,turnElement:$('.demo-turn')});tour?.setLocale(locale);root.dataset.view=page;root.classList.add('js');translate();routeHash();usageReady=true;reportUsage(page);syncMotion();demo.setActive(page==='home');
 // Reveal only the populated, measured code-rendered dialer; no bitmap placeholder.
 requestAnimationFrame(()=>root.classList.add('hero-ready'));
 // Start the scripted tour after the populated dialer reaches the screen.

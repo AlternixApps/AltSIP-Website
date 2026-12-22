@@ -1,30 +1,30 @@
 // Managed AltSIP download catalog; public release metadata only.
 window.ALTSIP_RELEASES = Object.freeze({
   "schema": 1,
-  "checkedUtc": "2026-12-12T11:38:57.781398+00:00",
+  "checkedUtc": "2026-12-22T21:15:38.198141+00:00",
   "windows": {
-    "version": "0.1.424",
-    "sequence": 424,
+    "version": "0.1.452",
+    "sequence": 452,
     "architecture": "x64",
-    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/windows-wpf-beta-0.1.424/AltSIP-Setup.exe",
-    "bytes": 120642854,
-    "sha256": "1990b6228fd68293b07587b4780f990103c805fd3ddf6fc7d443113fd4f061fd",
+    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/windows-wpf-beta-0.1.452/AltSIP-Setup.exe",
+    "bytes": 120957277,
+    "sha256": "4fc2dfb93841328bff5f84815f694182543d730b5d74716c306b4a7f247de0cc",
     "enabled": true
   },
   "macArm": {
-    "version": "0.1.105",
-    "sequence": 119,
+    "version": "0.1.125",
+    "sequence": 139,
     "architecture": "arm64",
-    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.105-build119/AltSIP-Swift-0.1.105-build119-arm64.dmg",
-    "bytes": 46376395,
-    "sha256": "cd9ee13d20619e9842c944532de4693b63376b521ca53196d589728cef6d84e9"
+    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.125-build139/AltSIP-Swift-0.1.125-build139-arm64.dmg",
+    "bytes": 47016152,
+    "sha256": "253556e095e3f9ed2385afae747b60b31e74e3482c5648d87ffe879bc2124c17"
   },
   "macIntel": {
-    "version": "0.1.105",
-    "sequence": 119,
+    "version": "0.1.125",
+    "sequence": 139,
     "architecture": "x86_64",
-    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.105-build119/AltSIP-Swift-0.1.105-build119-x86_64.dmg",
-    "bytes": 43231731,
-    "sha256": "746649b679f9c53b7b3b1186bd60acdb86ca44bdd173b643d2c0dda3e26d7c1b"
+    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.125-build139/AltSIP-Swift-0.1.125-build139-x86_64.dmg",
+    "bytes": 43936030,
+    "sha256": "0ddad178dacc2b017e4cb9dac43f86042696062fc68b4e6516a4a9995d2d030e"
   }
 });
