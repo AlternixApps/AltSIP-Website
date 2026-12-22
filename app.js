@@ -239,6 +239,27 @@ document.addEventListener('sip-demo-recording',async e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();else{ensureWaveWorker();renderAudio();}});window.addEventListener('pagehide',()=>audio.pause());window.addEventListener('resize',draw,{passive:true});reduced.addEventListener('change',renderAudio);
 const observer=new IntersectionObserver(entries=>{let audioVisibilityChanged=false;for(const e of entries){if(e.isIntersecting)e.target.classList.add('seen');const kind=e.target.id==='sound-player'?'noise':e.target.id==='record-player'?'record':e.target.id==='echo-player'?'echo':null;if(kind){audioVisibilityChanged ||= visible[kind]!==e.isIntersecting;visible[kind]=e.isIntersecting;}if(!e.isIntersecting&&(audio.playing||audio.busy)&&e.target.id===(audio.kind==='noise'?'sound':audio.kind)+'-player')audio.pause();}if(audioVisibilityChanged)draw();if(needsFrames()&&!frame)frame=requestAnimationFrame(tick);},{rootMargin:'0px',threshold:[0,.02]});$$('.reveal').forEach(e=>observer.observe(e));
 function observeHome(){for(const section of homeObserved)observer.unobserve(section);homeObserved=$$('#home-overview .hp-tech,#home-overview .hp-history');for(const section of homeObserved){section.classList.add('reveal');observer.observe(section);}}
+// The same availability message is used in every downloads block.
+const iosCopy={"ru":["AltSIP для iOS в разработке. Когда приложение станет доступно, здесь появится ссылка на загрузку.","Закрыть"],"en":["AltSIP for iOS is in development. A download link will appear here when it is available.","Close"],"uk":["AltSIP для iOS у розробці. Коли застосунок стане доступним, тут з’явиться посилання для завантаження.","Закрити"],"de":["AltSIP für iOS ist in Entwicklung. Sobald die App verfügbar ist, finden Sie hier den Download-Link.","Schließen"],"es":["AltSIP para iOS está en desarrollo. Cuando esté disponible, verás aquí el enlace de descarga.","Cerrar"],"fr":["AltSIP pour iOS est en cours de développement. Le lien de téléchargement apparaîtra ici dès sa sortie.","Fermer"],"it":["AltSIP per iOS è in fase di sviluppo. Il link per il download apparirà qui quando sarà disponibile.","Chiudi"],"pl":["AltSIP na iOS jest w przygotowaniu. Gdy aplikacja będzie dostępna, tutaj znajdziesz link do pobrania.","Zamknij"],"pt":["O AltSIP para iOS está em desenvolvimento. A ligação para descarregar aparecerá aqui quando estiver disponível.","Fechar"]};
+const iosStatus=document.createElement('dialog');
+iosStatus.id='ios-status';
+iosStatus.setAttribute('aria-labelledby','ios-title');
+iosStatus.setAttribute('aria-describedby','ios-description');
+iosStatus.innerHTML='<h2 id="ios-title">AltSIP · iOS</h2><p id="ios-description"></p><form method="dialog"><button type="submit" autofocus></button></form>';
+document.body.append(iosStatus);
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('.download-button.ios');
+ if(!button||iosStatus.open)return;
+ const [message,close]=iosCopy[locale]||iosCopy.en;
+ iosStatus.querySelector('p').textContent=message;
+ iosStatus.querySelector('button').textContent=close;
+ iosStatus.showModal();
+});
+iosStatus.addEventListener('click',event=>{
+ if(event.target!==iosStatus)return;
+ const rect=iosStatus.getBoundingClientRect();
+ if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)iosStatus.close();
+});
 const downloadDialog=$('#download-dialog');
 $('[data-open-download]').addEventListener('click',()=>downloadDialog.showModal());
 $('[data-close-download]').addEventListener('click',()=>downloadDialog.close());

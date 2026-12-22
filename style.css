@@ -201,3 +201,9 @@ html.language-layout,html.language-layout *{overflow-anchor:none!important}
 .download-dialog .reserve-choice a:hover{color:var(--green)}
 .download-dialog:has(.mac-choice[open]) .reserve-choice{margin-top:76px}
 @media(max-height:390px){.download-dialog{max-height:calc(100dvh - 20px);overflow:auto}}
+#ios-status{width:min(360px,calc(100% - 32px));padding:24px;border:0;border-radius:22px;background:#f6fafa;color:#163337;box-sizing:border-box;box-shadow:0 18px 60px #06252835}
+#ios-status::backdrop{background:#0d2b3459}
+#ios-status h2{font-size:20px;margin:0}
+#ios-status p{font-size:15px;line-height:1.5;margin:12px 0 22px}
+#ios-status button{border:0;border-radius:22px;min-height:44px;padding:0 22px;font:inherit;color:white;background:#14695d;cursor:pointer}
+#ios-status button:focus-visible{outline:2px solid #14695d;outline-offset:3px}
