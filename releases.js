@@ -1,7 +1,7 @@
 // Managed AltSIP download catalog; public release metadata only.
 window.ALTSIP_RELEASES = Object.freeze({
   "schema": 1,
-  "checkedUtc": "2026-12-22T23:24:39.855130+00:00",
+  "checkedUtc": "2026-12-23T07:21:17.321398+00:00",
   "windows": {
     "version": "0.1.452",
     "sequence": 452,
@@ -12,19 +12,19 @@ window.ALTSIP_RELEASES = Object.freeze({
     "enabled": true
   },
   "macArm": {
-    "version": "0.1.126",
-    "sequence": 140,
+    "version": "0.1.127",
+    "sequence": 141,
     "architecture": "arm64",
-    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.126-build140/AltSIP-Swift-0.1.126-build140-arm64.dmg",
-    "bytes": 47018343,
-    "sha256": "e136381406351ff74d76586c5c3198b466c0a79a52657bb6796baa55ff2a24b1"
+    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.127-build141/AltSIP-Swift-0.1.127-build141-arm64.dmg",
+    "bytes": 47037754,
+    "sha256": "7b1fc5548955dd6c4ef7a028c50b10c286176ac8cb552f1c6920c54db4542512"
   },
   "macIntel": {
-    "version": "0.1.126",
-    "sequence": 140,
+    "version": "0.1.127",
+    "sequence": 141,
     "architecture": "x86_64",
-    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.126-build140/AltSIP-Swift-0.1.126-build140-x86_64.dmg",
-    "bytes": 43938631,
-    "sha256": "4750d602e7896d0e836882aaec515923693d017a26839b1652c305bd52355e5c"
+    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/macos-swift-beta-0.1.127-build141/AltSIP-Swift-0.1.127-build141-x86_64.dmg",
+    "bytes": 43959317,
+    "sha256": "c84035e16e7004867e5523c4d3f3609b578fb1843457bb8f5cc10edc1ba50b0c"
   }
 });
