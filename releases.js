@@ -1,14 +1,14 @@
 // Managed AltSIP download catalog; public release metadata only.
 window.ALTSIP_RELEASES = Object.freeze({
   "schema": 1,
-  "checkedUtc": "2026-12-31T21:24:36.697201+00:00",
+  "checkedUtc": "2027-01-01T02:09:16.132832+00:00",
   "windows": {
-    "version": "0.1.465",
-    "sequence": 465,
+    "version": "0.1.466",
+    "sequence": 466,
     "architecture": "x64",
-    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/windows-wpf-beta-0.1.465/AltSIP-Setup.exe",
-    "bytes": 121085285,
-    "sha256": "841e6addac13d3bbc52462658c330066bd5c82e176e36a3797a6522ac57e98be",
+    "url": "https://github.com/AlternixApps/AltSIP-Releases/releases/download/windows-wpf-beta-0.1.466/AltSIP-Setup.exe",
+    "bytes": 121116270,
+    "sha256": "4c78e04bd86e57c3bd517267d72e23b71598e4ff0c274ca03278d87e84fdaff1",
     "enabled": true
   },
   "macArm": {
